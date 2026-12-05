@@ -1,0 +1,2448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Test - Our Love Story</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,serif;background:#fff0f5;color:#880e4f}
+button{cursor:pointer;border:0;font-family:inherit}
+.hidden{display:none!important}
+.page{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:100%;max-width:390px;padding:40px 30px;text-align:center;border-radius:25px;background:white;box-shadow:0 12px 40px #880e4f25}
+.heart{font-size:48px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.login-card h1{margin:15px 0;color:#c2185b}
+.login-card input{width:100%;padding:14px;margin:10px 0;border:1px solid #f3a5c2;border-radius:12px;font-size:16px}
+.primary{background:#c2185b;color:white;padding:13px 25px;border-radius:25px;font-size:16px;margin-top:12px}
+.primary:hover{background:#880e4f}
+.error{color:red;margin-top:12px}
+
+#lovePage{
+  min-height:100dvh;
+  background:linear-gradient(135deg,#fce4ec,#f8bbd0,#fce4ec);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px
+}
+
+.love-card{max-width:650px;background:#ffffffdc;padding:40px;border-radius:25px;box-shadow:0 10px 40px #880e4f25}
+.love-card h1{font-size:38px;margin-bottom:20px}
+.love-message{font-size:21px;line-height:1.8;min-height:130px}
+.fade{animation:fade 1.2s}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+
+#mainWebsite{width:100%;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#21151c}
+header{height:58px;min-height:58px;flex:0 0 58px;background:#880e4f;color:white;display:flex;justify-content:center;align-items:center;padding:5px 10px;z-index:10}
+header h2{display:none}
+nav{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;width:100%}
+nav button{color:white;background:#ad1457;padding:10px 18px;border-radius:20px;white-space:nowrap;font-size:14px}
+nav button:hover,nav button.active{background:#ec407a}
+.content{flex:1;min-height:0;overflow-y:auto;padding:20px}
+#homePage{flex:1;min-height:0;height:100%;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.welcome,.house-heading,#roomLabel,#houseHelp,#houseMessage,#frameHint,footer{display:none!important}
+#houseSection{width:100%;height:100%;flex:1;min-height:0;padding:0;margin:0}
+#houseWrap{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#21151c}
+#houseCanvas{width:100%;height:100%;display:block;touch-action:none}
+#mobileControls{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:15px;display:none;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px;gap:5px;z-index:5}
+.moveBtn{background:#9c245bdf;color:white;border:1px solid #ffc1d8;border-radius:14px;font-size:25px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.moveBtn:active{background:#ec407a}
+#btnUp{grid-column:2}
+#btnLeft{grid-column:1;grid-row:2}
+#btnDown{grid-column:2;grid-row:2}
+#btnRight{grid-column:3}
+#photoInput{display:none}
+#memoriesPage,#notesPage{flex:1;min-height:0;overflow-y:auto;background:#fff0f5}
+.section-title{text-align:center;margin:25px 0}
+.memory-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.memory-card{background:white;padding:12px;border-radius:15px;box-shadow:0 5px 20px #880e4f18;text-align:center}
+.memory-card img{width:100%;height:190px;object-fit:cover;border-radius:10px}
+.notes{max-width:700px;margin:auto;display:grid;gap:15px}
+.note{background:white;padding:22px;border-radius:15px;text-align:center;font-size:19px}
+
+@media(max-width:700px){
+header{height:auto;min-height:54px;flex-basis:auto;padding:5px 3px}
+nav{gap:4px;flex-wrap:wrap}
+nav button{font-size:10px;padding:8px 8px}
+#mobileControls{display:grid}
+.love-card{padding:25px 18px}
+.love-card h1{font-size:29px}
+.love-message{font-size:18px}
+}
+@media(max-width:360px){nav{gap:2px}nav button{font-size:9px;padding:7px 6px}}
+
+/* OUR MEMORIES MODULE */
+#memoriesPage{padding:22px clamp(14px,3vw,38px);background:linear-gradient(145deg,#fff0f5,#fce4ec 55%,#fff7fa);color:#6f123d}
+.memories-shell{max-width:1200px;margin:0 auto}
+.memories-hero{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:24px 26px;border-radius:22px;background:linear-gradient(120deg,#880e4f,#c2185b 65%,#ec407a);color:#fff;box-shadow:0 12px 30px #880e4f25}
+.memories-hero h2{font-size:clamp(23px,4vw,34px);margin-bottom:7px}
+.memories-hero p{opacity:.92;line-height:1.5}
+.memories-add-btn{background:#fff;color:#880e4f;border-radius:24px;padding:13px 20px;font-weight:bold;font-size:14px;white-space:nowrap}
+.memories-add-btn:hover{background:#ffe4ee}
+.memory-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.memory-stat{background:#fff;border:1px solid #f7d2e0;border-radius:16px;padding:16px;box-shadow:0 5px 18px #880e4f0d}
+.memory-stat .stat-icon{font-size:22px}
+.memory-stat strong{display:block;font-size:25px;color:#a31553;margin:5px 0}
+.memory-stat span{font-size:13px;color:#89536b}
+.memory-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;align-items:center}
+.memory-search{flex:1;min-width:190px;padding:12px 14px;border:1px solid #e9b4c9;border-radius:12px;background:#fff;color:#6f123d;font:14px Georgia}
+.memory-select{padding:12px;border:1px solid #e9b4c9;border-radius:12px;background:#fff;color:#6f123d;font:14px Georgia;max-width:100%}
+.memory-filter-btn{padding:11px 15px;border-radius:20px;background:#f8dce7;color:#8a1749;font-size:13px}
+.memory-filter-btn.active{background:#880e4f;color:#fff}
+.memory-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px}
+.memory-card{position:relative;overflow:hidden;background:#fff;border:1px solid #f4d4e0;border-radius:17px;padding:10px;box-shadow:0 7px 22px #880e4f12;text-align:left;min-width:0}
+.memory-card .memory-media{width:100%;height:190px;object-fit:cover;border-radius:11px;background:#f7dce7;display:block}
+.memory-no-media{display:flex;align-items:center;justify-content:center;min-height:190px;background:linear-gradient(135deg,#fce4ec,#e9a0b8,#8e3155);color:white;text-align:center;border-radius:11px}
+.memory-no-media span{display:block;font-size:58px;margin-bottom:8px}
+.memory-no-media p{font-family:Georgia,serif;font-size:16px;font-weight:bold}
+.memory-detail-placeholder{min-height:220px;margin-bottom:12px}
+.memory-card .memory-card-title{font-size:17px;color:#821044;margin:11px 2px 5px;overflow-wrap:anywhere}
+.memory-card .memory-meta{font-size:12px;color:#98677d;margin:4px 2px;line-height:1.5}
+.memory-card .memory-card-actions{display:flex;gap:6px;align-items:center;margin-top:11px;flex-wrap:wrap}
+.memory-card-actions button{padding:7px 10px;border-radius:16px;background:#fce4ec;color:#881047;font-size:12px}
+.memory-card-actions button:hover{background:#f6c5d8}
+.memory-favorite{position:absolute;right:17px;top:17px;width:36px;height:36px;border-radius:50%;background:#ffffffed;color:#a31553;font-size:20px;box-shadow:0 2px 8px #0002}
+.memory-badge{display:inline-block;padding:4px 9px;border-radius:12px;background:#fce4ec;color:#8a1749;font-size:11px;margin:4px 3px 0 0}
+.memory-empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #e5a9c2;border-radius:17px;padding:35px 18px;color:#91516d;line-height:1.7}
+.memory-modal-backdrop{position:fixed;inset:0;background:#210b17b8;z-index:1000;display:flex;align-items:center;justify-content:center;padding:15px}
+.memory-modal{width:min(650px,100%);max-height:92dvh;overflow:auto;background:#fff8fb;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0005;color:#6f123d}
+.memory-modal h3{font-size:23px;margin-bottom:15px;color:#880e4f}
+.memory-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.memory-field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}
+.memory-field.full{grid-column:1/-1}
+.memory-field label{font-size:13px;font-weight:bold;color:#7e2149}
+.memory-field input,.memory-field select,.memory-field textarea{width:100%;padding:11px 12px;border:1px solid #e6b7ca;border-radius:10px;background:#fff;color:#542039;font:14px Georgia}
+.memory-field textarea{min-height:95px;resize:vertical}
+.memory-check-row{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 15px;font-size:14px}
+.memory-modal-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:15px}
+.memory-modal-actions button{padding:11px 17px;border-radius:20px;background:#f5d9e4;color:#811044}
+.memory-modal-actions .save-memory{background:#a91555;color:#fff}
+.memory-preview{max-width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin-top:7px}
+.memory-detail-media{width:100%;max-height:55vh;object-fit:contain;border-radius:13px;background:#f5e2ea}
+.memory-detail-text{white-space:pre-wrap;line-height:1.65;color:#70425a;margin-top:12px}
+.memory-frame-section{margin-top:28px;padding-top:18px;border-top:1px solid #efc7d7}
+.memory-frame-section h3{margin-bottom:12px;color:#8a1749}
+#frameMemoryGallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#frameMemoryGallery .memory-card img{height:125px}
+
+@media(max-width:700px){
+.memory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.memory-form-grid{grid-template-columns:1fr}
+.memory-field.full{grid-column:auto}
+.memories-hero{padding:20px}
+.memories-add-btn{width:100%}
+.memory-gallery{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}
+.memory-card{padding:8px}
+.memory-card .memory-media{height:145px}
+}
+
+/* ======================================
+   MY DEAR LOVE - HEART SHAPE PHOTO CLOCK
+====================================== */
+
+#lovePage{
+  width:100%;
+  height:100dvh;
+  min-height:100dvh;
+  display:grid;
+  grid-template-columns:50% 50%;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+  background:linear-gradient(135deg,#fce4ec,#f8bbd0,#fce4ec);
+}
+
+.love-clock-panel{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow:visible;
+}
+
+/* HEART CLOCK OUTER SHAPE */
+.love-clock{
+  position:relative;
+  width:min( min(82vh, 48vw), 620px);
+  aspect-ratio:1 / 0.94;
+  overflow:visible;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  filter:
+    drop-shadow(0 0 5px #fff)
+    drop-shadow(0 0 14px #ec407a)
+    drop-shadow(0 0 28px #c2185b);
+  animation:heartClockBeat 2.2s ease-in-out infinite;
+  transform-origin:center center;
+}
+
+/* WHITE HEART BORDER */
+.love-clock::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#fff,#ffd4e4,#fff);
+  clip-path:url(#heartClockClip);
+  z-index:0;
+}
+
+/* PHOTO INSIDE HEART */
+.clock-photo{
+  position:absolute;
+  inset:2.8%;
+  width:94.4%;
+  height:94.4%;
+  background:linear-gradient(135deg,#f8bbd0,#880e4f);
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  clip-path:url(#heartClockClip);
+  z-index:1;
+}
+
+/* PHOTO LIGHT EFFECT */
+.clock-overlay{
+  position:absolute;
+  inset:2.8%;
+  z-index:2;
+  clip-path:url(#heartClockClip);
+  background:
+    linear-gradient(135deg,#ffffff35,transparent 35%),
+    radial-gradient(ellipse at center,transparent 40%,#00000022 100%);
+  pointer-events:none;
+}
+
+/* NUMBER POSITION */
+#clockNumbers{
+  position:absolute;
+  inset:0;
+  z-index:4;
+}
+
+.clock-number{
+  position:absolute;
+  width:42px;
+  height:42px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  font-size:clamp(17px,2.2vw,28px);
+  font-weight:bold;
+  font-family:Georgia,serif;
+  text-shadow:
+    0 2px 4px #000,
+    0 0 8px #000,
+    0 0 12px #c2185b;
+  transform:translate(-50%,-50%);
+  z-index:4;
+}
+
+/* CLOCK HANDS */
+.clock-hand{
+  position:absolute;
+  left:50%;
+  bottom:47%;
+  transform-origin:50% 100%;
+  border-radius:20px;
+  z-index:5;
+  box-shadow:0 2px 6px #0008,0 0 8px #fff7;
+}
+
+.clock-hour{
+  width:9px;
+  height:23%;
+  background:linear-gradient(to top,#fff,#ffe4ed);
+}
+
+.clock-minute{
+  width:6px;
+  height:30%;
+  background:linear-gradient(to top,#ffe0eb,#fff);
+}
+
+.clock-second{
+  width:3px;
+  height:35%;
+  background:#ff1744;
+  box-shadow:0 0 8px #ff1744;
+}
+
+/* CLOCK CENTER */
+.clock-center{
+  position:absolute;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 35%,#ffc1d8 100%);
+  border:5px solid #c2185b;
+  left:50%;
+  top:53%;
+  transform:translate(-50%,-50%);
+  z-index:6;
+  box-shadow:0 0 10px #fff,0 0 15px #e91e63;
+}
+
+/* UPLOAD BUTTON */
+.clock-upload{
+  position:absolute;
+  left:50%;
+  bottom:9%;
+  transform:translateX(-50%);
+  z-index:8;
+  background:linear-gradient(135deg,#880e4f,#c2185b);
+  color:white;
+  padding:10px 18px;
+  border:2px solid #fff;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:bold;
+  white-space:nowrap;
+  cursor:pointer;
+  box-shadow:0 4px 15px #0005;
+  transition:.3s;
+}
+
+.clock-upload:hover{
+  background:linear-gradient(135deg,#ec407a,#880e4f);
+  transform:translateX(-50%) scale(1.06);
+}
+
+.clock-upload-input{display:none}
+
+/* HEART BEAT ANIMATION */
+@keyframes heartClockBeat{
+  0%,100%{
+    transform:scale(1);
+    filter:
+      drop-shadow(0 0 5px #fff)
+      drop-shadow(0 0 14px #ec407a)
+      drop-shadow(0 0 28px #c2185b);
+  }
+  50%{
+    transform:scale(1.045);
+    filter:
+      drop-shadow(0 0 8px #fff)
+      drop-shadow(0 0 22px #ff4081)
+      drop-shadow(0 0 42px #c2185b);
+  }
+}
+
+/* FLOATING HEART PARTICLES */
+.love-clock::after{
+  content:"♥";
+  position:absolute;
+  top:-7%;
+  right:8%;
+  color:#ec407a;
+  font-size:35px;
+  z-index:10;
+  pointer-events:none;
+  text-shadow:0 0 12px #ff80ab;
+  animation:floatingHeart 3s ease-in-out infinite;
+}
+
+@keyframes floatingHeart{
+  0%,100%{transform:translateY(0) rotate(-10deg);opacity:.65}
+  50%{transform:translateY(-17px) rotate(12deg);opacity:1}
+}
+
+.love-content-panel{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  overflow:hidden;
+}
+
+#lovePage .love-card{
+  width:100%;
+  max-width:650px;
+  padding:35px 25px;
+  background:#ffffffdc;
+  border:1px solid #fff;
+  border-radius:28px;
+  box-shadow:0 12px 40px #880e4f25;
+}
+
+#lovePage .love-card h1{
+  color:#c2185b;
+  font-size:clamp(30px,3.2vw,45px);
+  margin:15px 0 20px;
+}
+
+#lovePage .love-message{
+  color:#880e4f;
+  font-size:clamp(17px,1.8vw,23px);
+  line-height:1.8;
+  min-height:130px;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:700px){
+  #lovePage{
+    grid-template-columns:1fr;
+    grid-template-rows:48% 52%;
+    height:100dvh;
+    min-height:100dvh;
+    padding:0;
+  }
+
+  .love-clock-panel{
+    height:100%;
+    padding:7px;
+    overflow:visible;
+  }
+
+  .love-clock{
+    width:min( min(42vh, 78vw), 360px);
+    max-height:100%;
+  }
+
+  .clock-number{
+    width:30px;
+    height:30px;
+    font-size:17px;
+  }
+
+  .clock-hour{width:7px}
+  .clock-minute{width:5px}
+  .clock-second{width:2px}
+  .clock-center{width:15px;height:15px;border-width:4px}
+
+  .clock-upload{
+    font-size:10px;
+    padding:7px 12px;
+    bottom:9%;
+  }
+
+  .love-content-panel{
+    height:100%;
+    padding:8px 15px 15px;
+  }
+
+  #lovePage .love-card{
+    padding:15px 14px;
+    border-radius:20px;
+  }
+
+  #lovePage .love-card .heart{font-size:30px}
+  #lovePage .love-card h1{font-size:27px;margin:8px 0}
+  #lovePage .love-message{font-size:15px;line-height:1.5;min-height:65px}
+  #lovePage .primary{padding:10px 18px;font-size:14px;margin-top:7px}
+}
+
+@media(max-height:650px) and (min-width:701px){
+  .love-clock{width:min(72vh,45vw)}
+  #lovePage .love-card{padding:20px}
+  #lovePage .love-message{min-height:80px}
+}
+
+
+/* GLOBAL ROMANTIC BACKGROUND ANIMATION - ALL PAGES INCLUDING LOGIN */
+#globalLoveParticles{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:20;
+  contain:layout paint;
+}
+.love-particle{
+  position:absolute;
+  bottom:-12vh;
+  left:var(--left);
+  color:var(--color);
+  font-size:var(--size);
+  opacity:0;
+  text-shadow:0 0 8px #ff80ab,0 0 16px #ec407a66;
+  animation:loveParticleRise var(--duration) linear var(--delay) infinite;
+  will-change:transform,opacity;
+  user-select:none;
+}
+@keyframes loveParticleRise{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.65);opacity:0}
+  10%{opacity:var(--opacity)}
+  80%{opacity:var(--opacity)}
+  100%{transform:translate3d(var(--drift),-115vh,0) rotate(360deg) scale(1.2);opacity:0}
+}
+/* Keep navigation above the floating decorative animation */
+header{position:relative;z-index:30}
+#loginPage,#lovePage{position:relative;z-index:10}
+#mainWebsite{position:relative}
+#mainWebsite header{z-index:30}
+/* Disable floating hearts only while the 3D Home page is active. */
+body.in-3d-home #globalLoveParticles{
+  display:none !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .love-particle{animation-duration:45s}
+  .love-clock{animation-duration:5s}
+}
+
+
+/* OUR LOVE CALENDAR MODULE */
+#loveCalendarPage{padding:20px clamp(12px,2.5vw,32px);background:linear-gradient(145deg,#fff5f8,#fce4ec 55%,#fff9fb);color:#6f123d;overflow-y:auto}
+.lc-shell{max-width:1320px;margin:0 auto}
+.lc-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 26px;border-radius:22px;background:linear-gradient(120deg,#70103f,#b51d60 65%,#ec6093);color:white;box-shadow:0 12px 30px #880e4f25}
+.lc-hero h2{font-size:clamp(24px,4vw,34px);margin-bottom:7px}.lc-hero p{opacity:.9;line-height:1.5}
+.lc-actions{display:flex;gap:8px;flex-wrap:wrap}.lc-btn{border:0;border-radius:22px;padding:11px 16px;font: bold 13px Georgia;cursor:pointer;background:#f8dce7;color:#811044}.lc-btn.primary{background:#fff;color:#8b124b}.lc-btn.dark{background:#8f164c;color:#fff}.lc-btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.lc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.lc-stat{background:#fff;border:1px solid #f4d0de;border-radius:15px;padding:15px;box-shadow:0 5px 18px #880e4f0b}.lc-stat span{font-size:12px;color:#98677d}.lc-stat strong{display:block;font-size:25px;color:#a31553;margin-top:5px}
+.lc-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:16px;align-items:start}.lc-panel{background:#fff;border:1px solid #f3d4df;border-radius:18px;padding:16px;box-shadow:0 6px 22px #880e4f0b;min-width:0}.lc-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}.lc-panel-head h3{font-size:19px;color:#8b164b}.lc-month-nav{display:flex;align-items:center;gap:8px}.lc-month-nav button{width:34px;height:34px;border-radius:50%;background:#fce4ec;color:#8b164b;font-size:18px}.lc-month-label{font-weight:bold;min-width:135px;text-align:center;color:#76113e}
+.lc-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.lc-weekday{text-align:center;font-size:11px;font-weight:bold;color:#a05b78;padding:7px 1px}.lc-day{min-height:82px;border:1px solid #f5e1e8;border-radius:10px;background:#fffafd;padding:6px 5px;text-align:left;position:relative;cursor:pointer;overflow:hidden;color:#6f123d}.lc-day:hover{background:#fff0f5;border-color:#e7a9c1}.lc-day.outside{opacity:.4;background:#faf6f8}.lc-day.today{border:2px solid #d63378;background:#fff0f5}.lc-day.selected{box-shadow:inset 0 0 0 2px #a31553}.lc-day-num{font-size:12px;font-weight:bold}.lc-day-dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}.lc-dot{width:7px;height:7px;border-radius:50%;background:#d63378}.lc-day-event{font-size:10px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:4px;color:#8b164b}.lc-side{display:grid;gap:14px}.lc-countdown{background:linear-gradient(145deg,#fff0f5,#f9d4e2);border-radius:16px;padding:17px;text-align:center}.lc-countdown small{letter-spacing:1.5px;font-size:10px;color:#98506c;font-weight:bold}.lc-countdown h3{font-size:20px;color:#9b174f;margin:8px 0}.lc-countdown-photo{width:100%;height:115px;object-fit:cover;border-radius:12px;margin:4px 0 10px}.lc-countdown-time{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.lc-time-unit{background:#fff;border-radius:9px;padding:8px 2px}.lc-time-unit strong{display:block;font-size:19px;color:#a31553}.lc-time-unit span{font-size:10px;color:#98677d}.lc-event-list{display:grid;gap:8px}.lc-event-row{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #f3dce5;border-radius:12px;background:#fffafd;cursor:pointer}.lc-event-row:hover{background:#fff0f5}.lc-event-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#fce4ec;display:grid;place-items:center;font-size:19px}.lc-event-info{min-width:0;flex:1}.lc-event-info strong{display:block;color:#7f1243;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lc-event-info small{font-size:11px;color:#98677d}.lc-event-days{font-size:11px;font-weight:bold;color:#bd2868;white-space:nowrap}.lc-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.lc-toolbar input,.lc-toolbar select{padding:10px 12px;border:1px solid #e8bfd0;border-radius:10px;background:#fff;color:#6f123d;font:13px Georgia;min-width:0}.lc-toolbar input{flex:1;min-width:170px}.lc-empty{text-align:center;padding:20px;color:#98677d;background:#fff8fb;border:1px dashed #e8bfd0;border-radius:12px;font-size:13px;line-height:1.6}.lc-modal-backdrop{position:fixed;inset:0;background:#210b17bd;z-index:1500;display:flex;align-items:center;justify-content:center;padding:14px}.lc-modal{width:min(720px,100%);max-height:94dvh;overflow:auto;background:#fff8fb;border-radius:20px;padding:21px;color:#6f123d;box-shadow:0 20px 70px #0005}.lc-modal h3{font-size:23px;color:#880e4f;margin-bottom:14px}.lc-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lc-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.lc-field.full{grid-column:1/-1}.lc-field label{font-size:12px;font-weight:bold;color:#7e2149}.lc-field input,.lc-field select,.lc-field textarea{width:100%;padding:10px 11px;border:1px solid #e6b7ca;border-radius:9px;background:#fff;color:#542039;font:14px Georgia}.lc-field textarea{min-height:78px;resize:vertical}.lc-form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}.lc-preview{max-width:100%;max-height:170px;object-fit:contain;border-radius:10px;margin-top:6px}.lc-detail-photo{width:100%;max-height:270px;object-fit:cover;border-radius:13px;margin:8px 0}.lc-detail-text{white-space:pre-wrap;line-height:1.6;color:#70425a}.lc-badge{display:inline-block;padding:4px 9px;border-radius:15px;background:#fce4ec;color:#8a1749;font-size:11px;margin:3px}.lc-notice{position:fixed;right:18px;bottom:18px;z-index:1600;max-width:min(360px,calc(100vw - 36px));background:#851248;color:white;padding:13px 16px;border-radius:13px;box-shadow:0 8px 30px #0003;font-size:13px;line-height:1.5}.lc-celebrate{position:fixed;inset:0;z-index:1700;background:linear-gradient(135deg,#650d38ed,#b51d60ed);color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}.lc-celebrate-inner{max-width:600px}.lc-celebrate .big-heart{font-size:76px;animation:pulse 1.2s infinite}.lc-celebrate h2{font-size:clamp(28px,6vw,48px);margin:15px 0}.lc-celebrate p{font-size:17px;line-height:1.7}.lc-reminder-settings{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#8a1749}.lc-reminder-settings label{display:flex;gap:5px;align-items:center}
+@media(max-width:900px){.lc-layout{grid-template-columns:1fr}.lc-side{grid-template-columns:1fr 1fr}.lc-day{min-height:70px}}
+@media(max-width:600px){#loveCalendarPage{padding:12px 9px}.lc-hero{padding:18px}.lc-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lc-stat{padding:11px}.lc-stat strong{font-size:21px}.lc-side{grid-template-columns:1fr}.lc-day{min-height:58px;padding:4px 3px}.lc-day-event{font-size:8px}.lc-calendar-grid{gap:3px}.lc-panel{padding:10px}.lc-weekday{font-size:9px}.lc-form-grid{grid-template-columns:1fr}.lc-field.full{grid-column:auto}.lc-modal{padding:16px}.lc-countdown-time{gap:3px}}
+
+</style>
+</head>
+
+<body>
+
+<!-- GLOBAL FLOATING HEARTS AND LOVE SYMBOLS: VISIBLE ON EVERY PAGE -->
+<div id="globalLoveParticles" aria-hidden="true"></div>
+
+<!-- HEART CLIP PATH -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="heartClockClip" clipPathUnits="objectBoundingBox">
+      <path d="
+        M 0.5,0.94
+        C 0.43,0.86 0.04,0.61 0.04,0.32
+        C 0.04,0.10 0.27,0.015 0.43,0.12
+        C 0.46,0.14 0.49,0.18 0.5,0.23
+        C 0.51,0.18 0.54,0.14 0.57,0.12
+        C 0.73,0.015 0.96,0.10 0.96,0.32
+        C 0.96,0.61 0.57,0.86 0.5,0.94
+        Z
+      "/>
+    </clipPath>
+  </defs>
+</svg>
+
+<section id="loginPage" class="page">
+  <div class="login-card">
+    <div class="heart">❤</div>
+    <h1>Test</h1>
+    <p>Welcome to our little world</p>
+    <form id="loginForm">
+      <input id="username" type="text" placeholder="Username" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button class="primary" type="submit">Login ❤</button>
+    </form>
+    <p id="loginError" class="error"></p>
+  </div>
+</section>
+
+<section id="lovePage" class="hidden">
+  <div class="love-clock-panel">
+    <div class="love-clock" id="loveClock">
+      <div class="clock-photo" id="clockPhoto"></div>
+      <div class="clock-overlay"></div>
+      <div id="clockNumbers"></div>
+      <div class="clock-hand clock-hour" id="clockHour"></div>
+      <div class="clock-hand clock-minute" id="clockMinute"></div>
+      <div class="clock-hand clock-second" id="clockSecond"></div>
+      <div class="clock-center"></div>
+      <label class="clock-upload" for="clockPhotoInput">＋ Upload Our Photo</label>
+      <input class="clock-upload-input" id="clockPhotoInput" type="file" accept="image/*">
+    </div>
+  </div>
+
+  <div class="love-content-panel">
+    <div class="love-card">
+      <div class="heart">❤</div>
+      <h1>My Dear Love</h1>
+      <div id="loveMessage" class="love-message fade"></div>
+      <button class="primary" id="enterHome">Enter Our Home ❤</button>
+    </div>
+  </div>
+</section>
+
+<div id="mainWebsite" class="hidden">
+  <header>
+    <nav>
+      <button class="active" data-page="home">Home</button>
+      <button data-page="loveCalendar">Love Calendar</button>
+      <button data-page="memories">Our Memories</button>
+      <button data-page="notes">Love Notes</button>
+      <button id="goToMainMenu" type="button">Go to Main Menu ❤</button>
+      <button id="logout">Logout</button>
+    </nav>
+  </header>
+
+  <main id="homePage" class="content">
+    <section class="welcome">
+      <h1>Welcome To Our World ❤</h1>
+      <p>Every little corner of this home holds our love.</p>
+    </section>
+    <section id="houseSection">
+      <div class="house-heading">
+        <h2>Our Dream Home</h2>
+        <p>A little world made for two hearts</p>
+      </div>
+      <div id="houseWrap">
+        <div id="roomLabel">HALL</div>
+        <div id="houseHelp">Move: Arrow Keys / WASD</div>
+        <div id="houseMessage">Stay together in our little world ❤</div>
+        <div id="mobileControls">
+          <button class="moveBtn" id="btnUp">↑</button>
+          <button class="moveBtn" id="btnLeft">←</button>
+          <button class="moveBtn" id="btnDown">↓</button>
+          <button class="moveBtn" id="btnRight">→</button>
+        </div>
+        <div id="frameHint">Photo frames support upload</div>
+        <input type="file" id="photoInput" accept="image/*">
+      </div>
+    </section>
+  </main>
+
+  <section id="memoriesPage" class="content hidden">
+    <div class="memories-shell">
+      <div class="memories-hero">
+        <div>
+          <h2>Our Beautiful Memories ❤</h2>
+          <p>Every moment with you is a memory worth keeping.</p>
+        </div>
+        <button class="memories-add-btn" id="addMemoryBtn" type="button">＋ Add New Memory</button>
+      </div>
+
+      <div class="memory-stats">
+        <div class="memory-stat"><div class="stat-icon">📸</div><strong id="statTotal">0</strong><span>Total Memories</span></div>
+        <div class="memory-stat"><div class="stat-icon">❤️</div><strong id="statFavorites">0</strong><span>Favorite Memories</span></div>
+        <div class="memory-stat"><div class="stat-icon">🎬</div><strong id="statVideos">0</strong><span>Videos</span></div>
+        <div class="memory-stat"><div class="stat-icon">🖼️</div><strong id="statPhotos">0</strong><span>Photos</span></div>
+      </div>
+
+      <div class="memory-toolbar">
+        <input class="memory-search" id="memorySearch" type="search" placeholder="Search memories by title, place or description...">
+        <select class="memory-select" id="memoryCategoryFilter">
+          <option value="all">All Categories</option>
+          <option>First Meeting</option><option>First Date</option><option>Travel</option>
+          <option>Birthday</option><option>Anniversary</option><option>Wedding</option>
+          <option>Special Moments</option><option>Other</option>
+        </select>
+        <select class="memory-select" id="memoryTypeFilter">
+          <option value="all">All Memories</option>
+          <option value="image">Photos</option>
+          <option value="video">Videos</option>
+          <option value="none">Text Only</option>
+        </select>
+        <select class="memory-select" id="memoryVisibilityFilter">
+          <option value="all">All Visibility</option>
+          <option value="Shared">Shared</option>
+          <option value="Private">Private</option>
+        </select>
+        <select class="memory-select" id="memorySort">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="title">Title A-Z</option>
+        </select>
+        <button class="memory-filter-btn" id="favoritesOnlyBtn" type="button">♥ Favorites</button>
+      </div>
+
+      <div class="memory-gallery" id="memoryGallery">
+        <div class="memory-empty">Your beautiful memories are waiting to be added. ❤<br>Start by selecting “Add New Memory”.</div>
+      </div>
+
+      <div class="memory-frame-section">
+        <h3>3D Home Photo Frame Memories</h3>
+        <p style="font-size:13px;color:#98677d;margin-bottom:12px">Photos uploaded to the frames inside your 3D home will appear here too.</p>
+        <div id="frameMemoryGallery">
+          <div class="memory-empty">No 3D home frame photos uploaded yet.</div>
+        </div>
+      </div>
+    </div>
+    <div id="memoryModalRoot"></div>
+    <div id="memoryDetailRoot"></div>
+  </section>
+
+
+  <section id="loveCalendarPage" class="content hidden">
+    <div class="lc-shell">
+      <div class="lc-hero">
+        <div><h2>Our Love Calendar ❤</h2><p>Every special day, every little moment, all in one place.</p></div>
+        <div class="lc-actions"><button class="lc-btn primary" id="lcAddEvent">＋ Add Special Day</button><button class="lc-btn primary" id="lcNotifyPermission">Enable Notifications</button><button class="lc-btn primary" id="lcExport">Export Calendar</button></div>
+      </div>
+      <div class="lc-stats">
+        <div class="lc-stat"><span>❤ Total Special Days</span><strong id="lcTotal">0</strong></div>
+        <div class="lc-stat"><span>⌛ Upcoming Events</span><strong id="lcUpcoming">0</strong></div>
+        <div class="lc-stat"><span>🎉 Celebrated</span><strong id="lcCompleted">0</strong></div>
+        <div class="lc-stat"><span>📅 This Month</span><strong id="lcMonthCount">0</strong></div>
+      </div>
+      <div class="lc-layout">
+        <div class="lc-panel">
+          <div class="lc-panel-head"><h3>Our Calendar</h3><div class="lc-month-nav"><button id="lcPrevMonth" aria-label="Previous month">‹</button><span class="lc-month-label" id="lcMonthLabel"></span><button id="lcNextMonth" aria-label="Next month">›</button><button class="lc-btn" id="lcToday"></button></div></div>
+          <div class="lc-calendar-grid" id="lcCalendarGrid"></div>
+          <div class="lc-toolbar"><input id="lcSearch" type="search" placeholder="Search events..."><select id="lcCategoryFilter"><option value="all">All Categories</option><option>First Meeting</option><option>First Conversation</option><option>First Proposal</option><option>First Kiss</option><option>First Date</option><option>Birthday</option><option>Wedding Anniversary</option><option>Monthly Anniversary</option><option>Special Surprise</option><option>Custom Event</option></select><select id="lcStatusFilter"><option value="all">All Events</option><option value="upcoming">Upcoming</option><option value="completed">Celebrated</option></select></div>
+          <div class="lc-panel-head"><h3 id="lcSelectedHeading">All Special Days</h3><span class="lc-badge" id="lcVisibleCount">0 events</span></div>
+          <div class="lc-event-list" id="lcEventList"><div class="lc-empty">Your special days will appear here. Add your first event ❤</div></div>
+        </div>
+        <aside class="lc-side">
+          <div class="lc-panel"><div class="lc-panel-head"><h3>Next Special Day</h3></div><div class="lc-countdown" id="lcCountdown"><small>COUNTING DOWN TO OUR NEXT MOMENT</small><h3>No upcoming event</h3><p>Add a special day to start your countdown ❤</p></div></div>
+          <div class="lc-panel"><div class="lc-panel-head"><h3>Upcoming Events</h3></div><div class="lc-event-list" id="lcUpcomingList"><div class="lc-empty">No upcoming events yet.</div></div></div>
+          <div class="lc-panel"><div class="lc-panel-head"><h3>Reminder Preferences</h3></div><div class="lc-reminder-settings"><label><input type="checkbox" id="lcReminder7" checked> 7 days before</label><label><input type="checkbox" id="lcReminder3" checked> 3 days before</label><label><input type="checkbox" id="lcReminder1" checked> 1 day before</label><label><input type="checkbox" id="lcReminder0" checked> On event day</label></div><p style="font-size:11px;color:#98677d;line-height:1.5;margin-top:10px">In-app reminders work while this website is open. Browser notifications require permission. Background reminders when the site is closed need a server and push-notification service.</p></div>
+        </aside>
+      </div>
+    </div>
+    <div id="lcModalRoot"></div><div id="lcNoticeRoot"></div>
+  </section>
+
+  <section id="notesPage" class="content hidden">
+    <h2 class="section-title">Love Notes ❤</h2>
+    <div class="notes">
+      <div class="note">You are my favourite person in this world.</div>
+      <div class="note">My happiest place is beside you.</div>
+      <div class="note">Every day with you is a beautiful memory.</div>
+      <div class="note">No matter where we go, you are my home.</div>
+      <div class="note">I choose you, today and always. ❤</div>
+    </div>
+  </section>
+  <footer>Made with love ❤ Test Forever</footer>
+</div>
+
+<script>
+const correctUsername="Test",correctPassword="Love";
+
+/* FLOATING HEARTS / LOVE SYMBOLS ON LOGIN, CLOCK, HOME, MEMORIES AND NOTES */
+(()=>{
+  const layer=document.getElementById("globalLoveParticles");
+  if(!layer)return;
+  const symbols=["❤","♥","♡","💕","💗","💖","✧"];
+  const colors=["#ec407a","#f06292","#c2185b","#ff80ab","#ad1457"];
+  for(let i=0;i<22;i++){
+    const particle=document.createElement("span");
+    particle.className="love-particle";
+    particle.textContent=symbols[i%symbols.length];
+    particle.style.setProperty("--left",(Math.random()*100)+"%");
+    particle.style.setProperty("--color",colors[i%colors.length]);
+    particle.style.setProperty("--size",(14+Math.random()*22)+"px");
+    particle.style.setProperty("--duration",(12+Math.random()*15)+"s");
+    particle.style.setProperty("--delay",(-Math.random()*25)+"s");
+    particle.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
+    particle.style.setProperty("--opacity",(.35+Math.random()*.5).toFixed(2));
+    layer.appendChild(particle);
+  }
+})();
+
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(document.getElementById("username").value.trim()===correctUsername &&
+     document.getElementById("password").value===correctPassword){
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("lovePage").classList.remove("hidden");
+    startLoveMessages();
+  }else{
+    document.getElementById("loginError").textContent="Incorrect username or password!";
+  }
+});
+
+const messages=[
+  "You are my favourite part of every day. ❤",
+  "In your smile, I find my happiness.",
+  "I don't need a perfect world. I just need you beside me.",
+  "Every moment with you becomes a beautiful memory.",
+  "You are my today, my tomorrow and my forever. ❤"
+];
+
+let messageIndex=0,loveTimer;
+
+function startLoveMessages(){
+  clearInterval(loveTimer);
+  const element=document.getElementById("loveMessage");
+  element.textContent=messages[0];
+  loveTimer=setInterval(()=>{
+    messageIndex=(messageIndex+1)%messages.length;
+    element.classList.remove("fade");
+    void element.offsetWidth;
+    element.textContent=messages[messageIndex];
+    element.classList.add("fade");
+  },3500);
+}
+
+document.getElementById("enterHome").addEventListener("click",()=>{
+  clearInterval(loveTimer);
+  document.getElementById("lovePage").classList.add("hidden");
+  document.getElementById("mainWebsite").classList.remove("hidden");
+  showPage("home");
+});
+
+/* RETURN TO THE CLOCK + MY DEAR LOVE LANDING PAGE */
+document.getElementById("goToMainMenu").addEventListener("click",()=>{
+  document.body.classList.remove("in-3d-home");
+  document.getElementById("mainWebsite").classList.add("hidden");
+  document.getElementById("lovePage").classList.remove("hidden");
+  startLoveMessages();
+});
+
+function showPage(page){
+  /* Floating hearts are hidden only inside the 3D Home page. */
+  document.body.classList.toggle("in-3d-home",page==="home");
+  ["home","memories","notes","loveCalendar"].forEach(name=>{
+    document.getElementById(name+"Page").classList.toggle("hidden",name!==page);
+  });
+  document.querySelectorAll("nav button[data-page]").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.page===page);
+  });
+  if(page==="home")setTimeout(()=>window.resizeHouse?.(),100);
+}
+
+document.querySelectorAll("nav button[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+
+document.getElementById("logout").addEventListener("click",()=>{
+  document.body.classList.remove("in-3d-home");
+  document.getElementById("mainWebsite").classList.add("hidden");
+  document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("username").value="";
+  document.getElementById("password").value="";
+  document.getElementById("loginError").textContent="";
+});
+
+window.uploadedMemories=[];
+
+window.updateGallery=function(){
+  const gallery=document.getElementById("frameMemoryGallery");
+  gallery.innerHTML="";
+  if(!window.uploadedMemories.length){
+    gallery.innerHTML='<div class="memory-empty">No 3D home frame photos uploaded yet.</div>';
+    return;
+  }
+  window.uploadedMemories.forEach(memory=>{
+    const card=document.createElement("div");
+    card.className="memory-card";
+    const image=document.createElement("img");
+    image.src=memory.src;
+    const title=document.createElement("p");
+    title.textContent=memory.room+" - "+memory.frame;
+    card.append(image,title);
+    gallery.append(card);
+  });
+};
+</script>
+
+<script>
+/* MY DEAR LOVE - HEART SHAPE PHOTO CLOCK */
+(()=>{
+  const numbers=document.getElementById("clockNumbers");
+  const hourHand=document.getElementById("clockHour");
+  const minuteHand=document.getElementById("clockMinute");
+  const secondHand=document.getElementById("clockSecond");
+  const photoInput=document.getElementById("clockPhotoInput");
+  const photo=document.getElementById("clockPhoto");
+
+  /*
+    Heart clock number layout.
+    Numbers follow an oval arrangement inside the heart.
+  */
+  const numberPositions=[
+    {n:1,x:66,y:19},
+    {n:2,x:79,y:30},
+    {n:3,x:85,y:47},
+    {n:4,x:79,y:64},
+    {n:5,x:66,y:76},
+    {n:6,x:50,y:81},
+    {n:7,x:34,y:76},
+    {n:8,x:21,y:64},
+    {n:9,x:15,y:47},
+    {n:10,x:21,y:30},
+    {n:11,x:34,y:19},
+    {n:12,x:50,y:14}
+  ];
+
+  numberPositions.forEach(item=>{
+    const number=document.createElement("div");
+    number.className="clock-number";
+    number.textContent=item.n;
+    number.style.left=item.x+"%";
+    number.style.top=item.y+"%";
+    numbers.appendChild(number);
+  });
+
+  /* REAL-TIME CLOCK */
+  function updateClock(){
+    const now=new Date();
+    const milliseconds=now.getMilliseconds();
+    const seconds=now.getSeconds()+milliseconds/1000;
+    const minutes=now.getMinutes()+seconds/60;
+    const hours=(now.getHours()%12)+minutes/60;
+
+    hourHand.style.transform=
+      `translateX(-50%) rotate(${hours*30}deg)`;
+
+    minuteHand.style.transform=
+      `translateX(-50%) rotate(${minutes*6}deg)`;
+
+    secondHand.style.transform=
+      `translateX(-50%) rotate(${seconds*6}deg)`;
+  }
+
+  updateClock();
+  setInterval(updateClock,50);
+
+  /* LOAD SAVED PHOTO */
+  const savedPhoto=localStorage.getItem("ourLoveClockPhoto");
+
+  if(savedPhoto){
+    photo.style.backgroundImage=`url("${savedPhoto}")`;
+  }
+
+  /* UPLOAD PHOTO */
+  photoInput.addEventListener("change",()=>{
+    const file=photoInput.files[0];
+    if(!file)return;
+
+    if(!file.type.startsWith("image/")){
+      alert("Please select an image.");
+      photoInput.value="";
+      return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=e=>{
+      const imageData=e.target.result;
+
+      const img=new Image();
+
+      img.onload=()=>{
+        try{
+          localStorage.setItem("ourLoveClockPhoto",imageData);
+          photo.style.backgroundImage=`url("${imageData}")`;
+        }catch(error){
+          alert("This image is too large to save in browser storage. Please select a smaller image.");
+        }
+      };
+
+      img.onerror=()=>{
+        alert("Unable to load this image.");
+      };
+
+      img.src=imageData;
+    };
+
+    reader.readAsDataURL(file);
+    photoInput.value="";
+  });
+})();
+</script>
+
+<script>
+/* OUR MEMORIES MODULE
+   Uses IndexedDB so uploaded photo/video files remain available after refresh.
+   This is browser-local storage; it is not cloud sync or multi-device sharing.
+*/
+(()=>{
+  const DB_NAME="OurLoveStoryMemoriesDB";
+  const STORE="memories";
+  let db=null,editingId=null,detailObjectUrl=null,previewObjectUrl=null,favoritesOnly=false;
+  let records=[];
+
+  const $=id=>document.getElementById(id);
+  const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const dateText=value=>{
+    if(!value)return "";
+    const d=new Date(value+"T00:00:00");
+    return Number.isNaN(d.getTime())?value:d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+  };
+
+  function openDB(){
+    return new Promise((resolve,reject)=>{
+      if(!("indexedDB" in window)){
+        reject(new Error("This browser does not support IndexedDB."));
+        return;
+      }
+      const request=indexedDB.open(DB_NAME,1);
+      request.onupgradeneeded=()=>{
+        const database=request.result;
+        if(!database.objectStoreNames.contains(STORE)){
+          const store=database.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
+          store.createIndex("memoryDate","memoryDate",{unique:false});
+        }
+      };
+      request.onsuccess=()=>{db=request.result;resolve(db);};
+      request.onerror=()=>reject(request.error||new Error("Could not open memory storage."));
+    });
+  }
+
+  function transaction(mode="readonly"){
+    return db.transaction(STORE,mode).objectStore(STORE);
+  }
+
+  function getAll(){
+    return new Promise((resolve,reject)=>{
+      const req=transaction().getAll();
+      req.onsuccess=()=>resolve(req.result||[]);
+      req.onerror=()=>reject(req.error);
+    });
+  }
+
+  function saveRecord(record){
+    return new Promise((resolve,reject)=>{
+      const req=transaction("readwrite").put(record);
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+  }
+
+  function addRecord(record){
+    return new Promise((resolve,reject)=>{
+      const req=transaction("readwrite").add(record);
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+  }
+
+  function deleteRecord(id){
+    return new Promise((resolve,reject)=>{
+      const req=transaction("readwrite").delete(Number(id));
+      req.onsuccess=()=>resolve();
+      req.onerror=()=>reject(req.error);
+    });
+  }
+
+  async function refresh(){
+    records=await getAll();
+    renderStats();
+    renderGallery();
+  }
+
+  function renderStats(){
+    $("statTotal").textContent=records.length;
+    $("statFavorites").textContent=records.filter(x=>x.isFavorite).length;
+    $("statVideos").textContent=records.filter(x=>x.mediaType==="video").length;
+    $("statPhotos").textContent=records.filter(x=>x.mediaType==="image").length;
+  }
+
+  function visibleRecords(){
+    const query=$("memorySearch").value.trim().toLowerCase();
+    const category=$("memoryCategoryFilter").value;
+    const type=$("memoryTypeFilter").value;
+    const visibility=$("memoryVisibilityFilter").value;
+    const sort=$("memorySort").value;
+
+    let result=records.filter(m=>{
+      const haystack=[m.title,m.location,m.description,m.category].join(" ").toLowerCase();
+      return (!query||haystack.includes(query)) &&
+        (category==="all"||m.category===category) &&
+        (type==="all"||m.mediaType===type) &&
+        (visibility==="all"||m.visibility===visibility) &&
+        (!favoritesOnly||m.isFavorite);
+    });
+
+    result.sort((a,b)=>{
+      if(sort==="oldest")return String(a.memoryDate).localeCompare(String(b.memoryDate));
+      if(sort==="title")return a.title.localeCompare(b.title);
+      return String(b.memoryDate).localeCompare(String(a.memoryDate));
+    });
+    return result;
+  }
+
+  function renderGallery(){
+    const gallery=$("memoryGallery");
+    gallery.innerHTML="";
+    const items=visibleRecords();
+
+    if(!items.length){
+      gallery.innerHTML='<div class="memory-empty">No memories match your search or filters. ❤<br>Try another filter or add a new memory.</div>';
+      return;
+    }
+
+    items.forEach(m=>{
+      const card=document.createElement("article");
+      card.className="memory-card";
+
+      if(m.file){
+        const media=document.createElement(m.mediaType==="video"?"video":"img");
+        media.className="memory-media";
+        media.src=URL.createObjectURL(m.file);
+
+        if(m.mediaType==="video"){
+          media.muted=true;
+          media.playsInline=true;
+          media.preload="metadata";
+          media.controls=true;
+        }else{
+          media.alt=m.title;
+          media.loading="lazy";
+        }
+        card.appendChild(media);
+      }else{
+        const placeholder=document.createElement("div");
+        placeholder.className="memory-media memory-no-media";
+        placeholder.innerHTML='<div><span>♥</span><p>Our Special Memory</p></div>';
+        card.appendChild(placeholder);
+      }
+
+      const fav=document.createElement("button");
+      fav.className="memory-favorite";
+      fav.type="button";
+      fav.title=m.isFavorite?"Remove from favorites":"Add to favorites";
+      fav.textContent=m.isFavorite?"♥":"♡";
+      fav.addEventListener("click",async()=>{
+        m.isFavorite=!m.isFavorite;
+        await saveRecord(m);
+        await refresh();
+      });
+      card.appendChild(fav);
+
+      const title=document.createElement("h3");
+      title.className="memory-card-title";
+      title.textContent=m.title;
+      card.appendChild(title);
+
+      const meta=document.createElement("p");
+      meta.className="memory-meta";
+      meta.textContent=[dateText(m.memoryDate),m.location].filter(Boolean).join(" · ");
+      card.appendChild(meta);
+
+      const tags=document.createElement("div");
+      tags.innerHTML='<span class="memory-badge">'+escapeHTML(m.category)+'</span><span class="memory-badge">'+escapeHTML(m.visibility)+'</span>';
+      card.appendChild(tags);
+
+      const actions=document.createElement("div");
+      actions.className="memory-card-actions";
+
+      [["View",()=>showDetails(m.id)],
+       ["Edit",()=>openForm(m.id)],
+       ["Delete",()=>removeMemory(m.id)]].forEach(([label,fn])=>{
+        const b=document.createElement("button");
+        b.type="button";
+        b.textContent=label;
+        b.addEventListener("click",fn);
+        actions.appendChild(b);
+      });
+
+      card.appendChild(actions);
+      gallery.appendChild(card);
+    });
+  }
+
+  function openForm(id=null){
+    editingId=id;
+    const old=id?records.find(x=>x.id===id):null;
+    const root=$("memoryModalRoot");
+
+    root.innerHTML=`
+      <div class="memory-modal-backdrop" id="memoryBackdrop">
+        <div class="memory-modal" role="dialog" aria-modal="true" aria-labelledby="memoryFormTitle">
+          <h3 id="memoryFormTitle">${old?"Edit Memory":"Add a New Memory"} ❤</h3>
+
+          <form id="memoryForm">
+            <div class="memory-form-grid">
+
+              <div class="memory-field full">
+                <label for="memTitle">Memory Title *</label>
+                <input id="memTitle" maxlength="100" required
+                  placeholder="Example: Our First Date"
+                  value="${escapeHTML(old?.title||"")}">
+              </div>
+
+              <div class="memory-field">
+                <label for="memFile">Photo / Video (Optional)</label>
+                <input id="memFile" type="file" accept="image/*,video/*">
+              </div>
+
+              <div class="memory-field">
+                <label for="memDate">Memory Date *</label>
+                <input id="memDate" type="date" required
+                  value="${escapeHTML(old?.memoryDate||new Date().toISOString().slice(0,10))}">
+              </div>
+
+              <div class="memory-field">
+                <label for="memLocation">Location</label>
+                <input id="memLocation" maxlength="120"
+                  placeholder="Where did it happen?"
+                  value="${escapeHTML(old?.location||"")}">
+              </div>
+
+              <div class="memory-field">
+                <label for="memCategory">Category</label>
+                <select id="memCategory">
+                  ${["First Meeting","First Date","Travel","Birthday","Anniversary","Wedding","Special Moments","Other"].map(c=>`<option ${old?.category===c?"selected":""}>${c}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="memory-field full">
+                <label for="memDescription">Description</label>
+                <textarea id="memDescription" maxlength="2000"
+                  placeholder="Write the story behind this memory...">${escapeHTML(old?.description||"")}</textarea>
+              </div>
+            </div>
+
+            <div class="memory-check-row">
+              <label>
+                <input id="memFavorite" type="checkbox" ${old?.isFavorite?"checked":""}>
+                Mark as favorite
+              </label>
+
+              <label>
+                Visibility
+                <select id="memVisibility">
+                  <option ${old?.visibility==="Shared"?"selected":""}>Shared</option>
+                  <option ${old?.visibility==="Private"?"selected":""}>Private</option>
+                </select>
+              </label>
+            </div>
+
+            <p style="font-size:12px;color:#98677d">
+              ${old?"Current media is kept if you do not select a replacement file.":"You can save this memory with text only. Photo or video is optional."}
+            </p>
+
+            <div id="memFileError" style="color:#c62828;font-size:13px"></div>
+
+            <div class="memory-modal-actions">
+              <button type="button" id="cancelMemory">Cancel</button>
+              <button class="save-memory" type="submit">${old?"Save Changes":"Save Memory ❤"}</button>
+            </div>
+          </form>
+        </div>
+      </div>`;
+
+    $("cancelMemory").onclick=closeForm;
+    $("memoryBackdrop").addEventListener("click",e=>{
+      if(e.target.id==="memoryBackdrop")closeForm();
+    });
+    $("memoryForm").addEventListener("submit",saveForm);
+  }
+
+  function closeForm(){
+    $("memoryModalRoot").innerHTML="";
+    editingId=null;
+  }
+
+  async function saveForm(e){
+    e.preventDefault();
+
+    const file=$("memFile").files[0];
+    const old=editingId?records.find(x=>x.id===editingId):null;
+
+    if(file){
+      const valid=file.type.startsWith("image/")||file.type.startsWith("video/");
+      if(!valid){
+        $("memFileError").textContent="Please select a valid image or video file.";
+        return;
+      }
+
+      const max=file.type.startsWith("video/")?100:20;
+      if(file.size>max*1024*1024){
+        $("memFileError").textContent=`File is too large. Maximum allowed: ${max} MB.`;
+        return;
+      }
+    }
+
+    const record={
+      ...(old||{}),
+      title:$("memTitle").value.trim(),
+      mediaType:file
+        ?(file.type.startsWith("video/")?"video":"image")
+        :(old?.mediaType||"none"),
+      file:file||old?.file||null,
+      memoryDate:$("memDate").value,
+      location:$("memLocation").value.trim(),
+      category:$("memCategory").value,
+      description:$("memDescription").value.trim(),
+      isFavorite:$("memFavorite").checked,
+      visibility:$("memVisibility").value,
+      updatedAt:new Date().toISOString()
+    };
+
+    try{
+      if(old){
+        await saveRecord(record);
+      }else{
+        record.createdAt=new Date().toISOString();
+        await addRecord(record);
+      }
+
+      closeForm();
+      await refresh();
+    }catch(err){
+      $("memFileError").textContent="Could not save this memory. Browser storage may be full.";
+      console.error(err);
+    }
+  }
+
+  function showDetails(id){
+    const m=records.find(x=>x.id===id);
+    if(!m)return;
+
+    const root=$("memoryDetailRoot");
+    let media="";
+
+    if(m.file){
+      const url=URL.createObjectURL(m.file);
+      detailObjectUrl=url;
+
+      media=m.mediaType==="video"
+        ?`<video class="memory-detail-media" src="${url}" controls playsinline></video>`
+        :`<img class="memory-detail-media" src="${url}" alt="${escapeHTML(m.title)}">`;
+    }else{
+      media='<div class="memory-no-media memory-detail-placeholder"><div><span>♥</span><p>Our Special Memory</p></div></div>';
+    }
+
+    root.innerHTML=`
+      <div class="memory-modal-backdrop" id="detailBackdrop">
+        <div class="memory-modal" role="dialog" aria-modal="true">
+          ${media}
+
+          <h3 style="margin-top:15px">${escapeHTML(m.title)}</h3>
+
+          <p class="memory-meta">
+            ${escapeHTML(dateText(m.memoryDate))}
+            ${m.location?" · "+escapeHTML(m.location):""}
+          </p>
+
+          <p>
+            <span class="memory-badge">${escapeHTML(m.category)}</span>
+            <span class="memory-badge">${escapeHTML(m.visibility)}</span>
+            ${m.isFavorite?'<span class="memory-badge">♥ Favorite</span>':""}
+          </p>
+
+          <div class="memory-detail-text">${escapeHTML(m.description||"No description added yet.")}</div>
+
+          <div class="memory-modal-actions">
+            <button type="button" id="closeDetails">Close</button>
+            <button type="button" class="save-memory" id="editFromDetails">Edit Memory</button>
+          </div>
+        </div>
+      </div>`;
+
+    const close=()=>{
+      root.innerHTML="";
+      if(detailObjectUrl)URL.revokeObjectURL(detailObjectUrl);
+      detailObjectUrl=null;
+    };
+
+    $("closeDetails").onclick=close;
+
+    $("detailBackdrop").addEventListener("click",e=>{
+      if(e.target.id==="detailBackdrop")close();
+    });
+
+    $("editFromDetails").onclick=()=>{
+      close();
+      openForm(id);
+    };
+  }
+
+  async function removeMemory(id){
+    if(!confirm("Delete this memory permanently from this browser?"))return;
+    await deleteRecord(id);
+    await refresh();
+  }
+
+  $("addMemoryBtn").addEventListener("click",()=>openForm());
+
+  ["memorySearch","memoryCategoryFilter","memoryTypeFilter","memoryVisibilityFilter","memorySort"].forEach(id=>{
+    $(id).addEventListener(id==="memorySearch"?"input":"change",renderGallery);
+  });
+
+  $("favoritesOnlyBtn").addEventListener("click",()=>{
+    favoritesOnly=!favoritesOnly;
+    $("favoritesOnlyBtn").classList.toggle("active",favoritesOnly);
+    renderGallery();
+  });
+
+  window.addEventListener("love-calendar-save-memory",async event=>{
+    try{
+      const item=event.detail||{};
+      const categoryMap={"First Meeting":"First Meeting","First Date":"First Date","Birthday":"Birthday","Wedding Anniversary":"Anniversary","Monthly Anniversary":"Anniversary","First Conversation":"Special Moments","First Proposal":"Special Moments","First Kiss":"Special Moments","Special Surprise":"Special Moments","Custom Event":"Other"};
+      let file=null,mediaType="none";
+      if(item.image){const response=await fetch(item.image);file=await response.blob();mediaType="image";}
+      await addRecord({title:item.title,mediaType,file,memoryDate:item.date,location:item.location||"",category:categoryMap[item.category]||"Other",description:item.description||item.message||"Saved from Our Love Calendar.",isFavorite:false,visibility:"Shared",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+      await refresh();
+      if(typeof showPage==="function")showPage("memories");
+      alert("This special day has been saved to Our Memories ❤");
+    }catch(error){console.error(error);alert("Could not save this event to Our Memories. Please try again.");}
+  });
+
+  openDB().then(refresh).catch(err=>{
+    console.error(err);
+    $("memoryGallery").innerHTML='<div class="memory-empty">Memory storage could not be started in this browser. Please use a modern browser and open this page through a local web server (not file preview).</div>';
+  });
+})();
+</script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const wrap=document.getElementById("houseWrap");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x241b20);
+scene.fog=new THREE.Fog(0x241b20,55,100);
+
+const camera=new THREE.PerspectiveCamera(43,1,.1,150);
+
+const renderer=new THREE.WebGLRenderer({
+  antialias:true,
+  powerPreference:"high-performance"
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+renderer.domElement.id="houseCanvas";
+wrap.insertBefore(renderer.domElement,wrap.firstChild);
+
+scene.add(new THREE.HemisphereLight(0xffe8e6,0x46313b,2));
+
+const sun=new THREE.DirectionalLight(0xffe2c9,3);
+sun.position.set(-10,18,12);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-35;
+sun.shadow.camera.right=35;
+sun.shadow.camera.top=35;
+sun.shadow.camera.bottom=-35;
+scene.add(sun);
+
+const warm=new THREE.PointLight(0xffb77c,40,32);
+warm.position.set(2,3,1);
+scene.add(warm);
+
+const fill=new THREE.PointLight(0xffc4dd,24,30);
+fill.position.set(-12,4,-10);
+scene.add(fill);
+
+const mat=(color,roughness=.75,metalness=0)=>
+  new THREE.MeshStandardMaterial({color,roughness,metalness});
+
+const M={
+  wall:mat(0xe7d4c7),
+  floor:mat(0x956b55),
+  wood:mat(0x54382d),
+  lightWood:mat(0xb18465),
+  gold:mat(0xc49a52,.32,.45),
+  sofa:mat(0x704451),
+  cream:mat(0xf0dfd1),
+  pink:mat(0xb94f76),
+  dark:mat(0x30232a),
+  skin:mat(0xc88d69),
+  hair:mat(0x241a19),
+  boy:mat(0x31577d),
+  girl:mat(0x9c4168),
+  green:mat(0x45664b),
+  trouser:mat(0x292d3b),
+  shoe:mat(0x211c20),
+  white:mat(0xffffff),
+  eye:mat(0x211512),
+  leaf:mat(0x315d3c),
+  petal:mat(0xe9a4bd)
+};
+
+function box(parent,w,h,d,material,x,y,z,r=0){
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  mesh.position.set(x,y,z);
+  mesh.rotation.y=r;
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function ball(parent,rx,ry,rz,material,x,y,z){
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),material);
+  mesh.scale.set(rx,ry,rz);
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function cyl(parent,r1,r2,h,material,x,y,z){
+  const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,32),material);
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function capsule(parent,r,length,material,x,y,z){
+  const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,length,8,20),material);
+  mesh.position.set(x,y,z);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function makeFloorTexture(){
+  const canvas=document.createElement("canvas");
+  canvas.width=512;
+  canvas.height=512;
+  const c=canvas.getContext("2d");
+
+  c.fillStyle="#96715d";
+  c.fillRect(0,0,512,512);
+
+  for(let i=0;i<512;i+=64){
+    c.strokeStyle="#b18c72";
+    c.lineWidth=2;
+    c.strokeRect(i,0,64,512);
+    c.strokeRect(0,i,512,64);
+  }
+
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.repeat.set(2,2);
+  return texture;
+}
+
+M.floor.map=makeFloorTexture();
+M.floor.needsUpdate=true;
+
+/* ROOM DATA */
+const roomData=[
+  {name:"HALL",x:0,z:0,doors:["east","north"],frameWall:"north"},
+  {name:"KITCHEN",x:10,z:0,doors:["west","east"],frameWall:"north"},
+  {name:"BEDROOM",x:20,z:0,doors:["west"],frameWall:"north"},
+  {name:"POOJAI ROOM",x:0,z:-10,doors:["south","east"],frameWall:"north"},
+  {name:"BALCONY",x:10,z:-10,doors:["west"],frameWall:"north"}
+];
+
+const rooms=[],obstacles=[],wallMeshes=[],frames=[],visibilityFrames=[];
+const doorHalf=1.9;
+
+function addObstacle(room,x,z,w,d){
+  obstacles.push({
+    minX:room.x+x-w/2,
+    maxX:room.x+x+w/2,
+    minZ:room.z+z-d/2,
+    maxZ:room.z+z+d/2
+  });
+}
+
+function wall(parent,room,side,a,b){
+  if(b<=a)return;
+
+  let mesh;
+
+  if(side==="north"||side==="south"){
+    const z=side==="north"?-4.9:4.9;
+    mesh=box(parent,b-a,3.8,.25,M.wall,room.x+(a+b)/2,1.9,room.z+z);
+  }else{
+    const x=side==="west"?-4.9:4.9;
+    mesh=box(parent,.25,3.8,b-a,M.wall,room.x+x,1.9,room.z+(a+b)/2);
+  }
+
+  mesh.material=M.wall.clone();
+  mesh.material.transparent=true;
+  wallMeshes.push(mesh);
+}
+
+function createWall(parent,room,side,hasDoor){
+  if(!hasDoor){
+    wall(parent,room,side,-5,5);
+    return;
+  }
+
+  wall(parent,room,side,-5,-doorHalf);
+  wall(parent,room,side,doorHalf,5);
+
+  let header;
+
+  if(side==="north"||side==="south"){
+    header=box(parent,doorHalf*2,.65,.25,M.wood,room.x,3.48,room.z+(side==="north"?-4.9:4.9));
+  }else{
+    header=box(parent,.25,.65,doorHalf*2,M.wood,room.x+(side==="west"?-4.9:4.9),3.48,room.z);
+  }
+
+  header.material=M.wood.clone();
+  header.material.transparent=true;
+  wallMeshes.push(header);
+}
+
+function createSign(parent,name,room){
+  const canvas=document.createElement("canvas");
+  canvas.width=1024;
+  canvas.height=256;
+  const c=canvas.getContext("2d");
+
+  c.fillStyle="#4b2536";
+  c.fillRect(0,0,1024,256);
+  c.strokeStyle="#d5a45c";
+  c.lineWidth=12;
+  c.strokeRect(12,12,1000,232);
+  c.fillStyle="#ffe3d0";
+  c.font="bold 90px Georgia";
+  c.textAlign="center";
+  c.fillText(name,512,155);
+
+  const tex=new THREE.CanvasTexture(canvas);
+  tex.colorSpace=THREE.SRGBColorSpace;
+
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.7,.65),new THREE.MeshBasicMaterial({map:tex}));
+  const signY=name==="POOJAI ROOM"?3.62:3.25;
+  sign.position.set(room.x,signY,room.z-4.72);
+  parent.add(sign);
+}
+
+/* MEMORY PHOTO FRAMES */
+function createFrame(room,side,offset,name){
+  const group=new THREE.Group();
+  const frameY=room.name==="POOJAI ROOM"?0.9:2.05;
+
+  if(side==="north"){
+    group.position.set(room.x+offset,frameY,room.z-4.72);
+    group.rotation.y=0;
+  }else if(side==="south"){
+    group.position.set(room.x+offset,frameY,room.z+4.72);
+    group.rotation.y=Math.PI;
+  }else if(side==="east"){
+    group.position.set(room.x+4.72,frameY,room.z+offset);
+    group.rotation.y=-Math.PI/2;
+  }else{
+    group.position.set(room.x-4.72,frameY,room.z+offset);
+    group.rotation.y=Math.PI/2;
+  }
+
+  scene.add(group);
+  box(group,1.65,1.4,.13,M.gold,0,0,0);
+  box(group,1.48,1.23,.10,M.wood,0,0,.08);
+
+  const canvas=document.createElement("canvas");
+  canvas.width=1024;
+  canvas.height=768;
+  const c=canvas.getContext("2d");
+
+  const gradient=c.createLinearGradient(0,0,1024,768);
+  gradient.addColorStop(0,"#fce4ec");
+  gradient.addColorStop(1,"#c77b98");
+  c.fillStyle=gradient;
+  c.fillRect(0,0,1024,768);
+  c.fillStyle="#7e294e";
+  c.textAlign="center";
+  c.font="bold 70px Georgia";
+  c.fillText("Our Memories",512,330);
+  c.font="130px Arial";
+  c.fillText("♥",512,510);
+
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+
+  const photo=new THREE.Mesh(new THREE.PlaneGeometry(1.35,1.1),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
+  photo.position.z=.145;
+  group.add(photo);
+
+  group.traverse(child=>{
+    if(child.isMesh&&child.material){
+      child.material=child.material.clone();
+      child.material.transparent=true;
+      child.material.opacity=1;
+      child.material.depthWrite=true;
+    }
+  });
+
+  visibilityFrames.push(group);
+
+  frames.push({group,photo,texture,canvas,roomName:room.name,frameName:name});
+}
+
+/* RELIGIOUS PICTURES */
+function createReligiousPicture(room,offset,type){
+  const group=new THREE.Group();
+  group.position.set(room.x+offset,2.5,room.z-4.72);
+  scene.add(group);
+
+  box(group,1.35,1.25,.12,M.gold,0,0,0);
+  box(group,1.22,1.12,.08,M.wood,0,0,.075);
+
+  const canvas=document.createElement("canvas");
+  canvas.width=512;
+  canvas.height=512;
+  const c=canvas.getContext("2d");
+  const bg=c.createLinearGradient(0,0,512,512);
+
+  if(type==="HINDU"){
+    bg.addColorStop(0,"#fff1c9");
+    bg.addColorStop(1,"#f5b65c");
+  }else if(type==="CHRISTIAN"){
+    bg.addColorStop(0,"#e8f0ff");
+    bg.addColorStop(1,"#9eb8e5");
+  }else{
+    bg.addColorStop(0,"#e6f5e9");
+    bg.addColorStop(1,"#82b99a");
+  }
+
+  c.fillStyle=bg;
+  c.fillRect(0,0,512,512);
+  c.textAlign="center";
+  c.textBaseline="middle";
+
+  if(type==="HINDU"){
+    c.save();
+    c.shadowColor="#a04c08";
+    c.shadowBlur=14;
+    c.fillStyle="#9b3e08";
+    c.font="bold 300px Georgia";
+    c.fillText("ॐ",256,245);
+    c.restore();
+    c.fillStyle="#8a3b0c";
+    c.font="bold 43px Georgia";
+    c.fillText("ஓம்",256,430);
+  }else if(type==="CHRISTIAN"){
+    c.fillStyle="#263c70";
+    c.fillRect(228,90,56,280);
+    c.fillRect(145,165,222,48);
+    c.font="bold 48px Georgia";
+    c.fillText("JESUS",256,425);
+  }else{
+    c.fillStyle="#175b3c";
+    c.font="bold 150px Georgia";
+    c.fillText("☪",256,190);
+    c.font="bold 100px Georgia";
+    c.fillText("الله",256,335);
+    c.font="bold 42px Georgia";
+    c.fillText("ALLAH",256,425);
+  }
+
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+
+  const picture=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.02),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
+  picture.position.z=.13;
+  group.add(picture);
+}
+
+function createRoom(data){
+  const room={name:data.name,x:data.x,z:data.z};
+  const group=new THREE.Group();
+  scene.add(group);
+
+  box(group,10,.3,10,M.floor,data.x,-.17,data.z);
+  box(group,9.7,.08,.1,M.gold,data.x,.02,data.z-4.8);
+  box(group,9.7,.08,.1,M.gold,data.x,.02,data.z+4.8);
+  box(group,.1,.08,9.7,M.gold,data.x-4.8,.02,data.z);
+  box(group,.1,.08,9.7,M.gold,data.x+4.8,.02,data.z);
+
+  ["north","south","east","west"].forEach(s=>{
+    createWall(group,room,s,data.doors.includes(s));
+  });
+
+  createSign(group,data.name,room);
+
+  let frameOffsets=[-3,0,3];
+  if(data.name==="HALL")frameOffsets=[-3,3];
+
+  frameOffsets.forEach((offset,i)=>{
+    createFrame(room,data.frameWall,offset,"Photo "+(i+1));
+  });
+
+  cyl(group,.5,.5,.12,M.gold,data.x,3.4,data.z);
+  ball(group,.18,.18,.18,mat(0xffe5ad),data.x,3.25,data.z);
+  rooms.push(room);
+}
+
+roomData.forEach(createRoom);
+
+const poojaRoom={name:"POOJAI ROOM",x:0,z:-10};
+createReligiousPicture(poojaRoom,-3,"CHRISTIAN");
+createReligiousPicture(poojaRoom,0,"HINDU");
+createReligiousPicture(poojaRoom,3,"MUSLIM");
+
+/* DECORATION */
+function createFlower(x,y,z,scale=1){
+  const flower=new THREE.Group();
+  flower.position.set(x,y,z);
+  flower.scale.setScalar(scale);
+  scene.add(flower);
+
+  cyl(flower,.025,.04,.45,M.green,0,.2,0);
+
+  for(let i=0;i<5;i++){
+    const angle=i*Math.PI*2/5;
+    const petal=ball(flower,.12,.055,.21,M.petal,Math.cos(angle)*.14,.48,Math.sin(angle)*.14);
+    petal.rotation.y=-angle;
+  }
+
+  ball(flower,.09,.08,.09,M.gold,0,.5,0);
+
+  for(let i=0;i<3;i++){
+    const leaf=ball(flower,.12,.035,.06,M.leaf,(i-1)*.1,.25,.05);
+    leaf.rotation.z=(i-1)*.6;
+  }
+
+  return flower;
+}
+
+function createPlant(x,z){
+  cyl(scene,.35,.25,.55,M.wood,x,.28,z);
+  cyl(scene,.12,.08,.5,M.wood,x,.75,z);
+
+  for(let i=0;i<9;i++){
+    const angle=i*Math.PI*2/9;
+    const leaf=ball(scene,.12,.48,.07,M.leaf,x+Math.cos(angle)*.27,1.15+Math.sin(i*3)*.12,z+Math.sin(angle)*.27);
+    leaf.rotation.z=-Math.cos(angle)*.6;
+    leaf.rotation.x=Math.sin(angle)*.6;
+  }
+}
+
+function createHall(){
+  const x=0,z=0;
+
+  box(scene,3.7,.5,1.1,M.sofa,x,.5,z+1.6);
+  box(scene,3.7,1.15,.38,M.sofa,x,1.05,z+2);
+  box(scene,.4,.8,1.1,M.sofa,x-1.7,.8,z+1.5);
+  box(scene,.4,.8,1.1,M.sofa,x+1.7,.8,z+1.5);
+  box(scene,.8,.2,.6,M.cream,x-.8,1,z+1.35);
+  box(scene,.8,.2,.6,M.pink,x+.8,1,z+1.35);
+  box(scene,2,.14,1.1,M.wood,x,.55,z-.6);
+
+  for(const a of [-.8,.8]){
+    for(const b of [-.95,-.25]){
+      cyl(scene,.055,.07,.55,M.gold,x+a,.27,z+b);
+    }
+  }
+
+  box(scene,4,.035,2.8,mat(0x9c536b),x,.04,z-.6);
+  createPlant(3,-2);
+
+  addObstacle({x,z},0,1.6,4.1,1.5);
+  addObstacle({x,z},0,-.6,1.35,1.15);
+  addObstacle({x,z},3,-2,1.3,1.3);
+}
+
+function createKitchen(){
+  const x=10,z=0;
+
+  box(scene,7,.95,1.1,M.wood,x,.5,z-2.7);
+  box(scene,7,.12,1.2,M.cream,x,1.05,z-2.7);
+  box(scene,1.1,.08,.75,M.dark,x-1,1.13,z-2.7);
+  cyl(scene,.08,.08,.6,M.gold,x-1,1.5,z-2.7);
+  box(scene,1.5,.12,.85,M.dark,x+2,1.15,z-2.7);
+
+  for(const a of [1.65,2.35]){
+    cyl(scene,.2,.2,.06,M.dark,x+a,1.25,z-2.7);
+  }
+
+  box(scene,1.2,2.4,1.1,M.cream,x+3.2,1.2,z+1.5);
+  box(scene,.05,.8,.08,M.gold,x+3.7,1.1,z+.94);
+
+  addObstacle({x,z},-2.5,-2.7,2.3,1.5);
+  addObstacle({x,z},2.5,-2.7,2.3,1.5);
+  addObstacle({x,z},3.2,1.5,1.5,1.4);
+}
+
+function createBedroom(){
+  const x=20,z=0;
+
+  box(scene,4,.5,3,M.wood,x,.35,z-.5);
+  box(scene,3.9,.28,2.9,M.cream,x,.72,z-.5);
+  box(scene,3.9,.12,1.25,M.pink,x,.9,z+.25);
+  box(scene,1.2,.25,.65,M.cream,x-1,1,z-1.35);
+  box(scene,1.2,.25,.65,M.cream,x+1,1,z-1.35);
+  box(scene,.9,.9,.8,M.wood,x-3,.45,z-1.5);
+  box(scene,.9,.9,.8,M.wood,x+3,.45,z-1.5);
+
+  for(const a of [-3,3]){
+    cyl(scene,.12,.12,.4,M.gold,x+a,1.1,z-1.5);
+    cyl(scene,.3,.15,.35,M.cream,x+a,1.45,z-1.5);
+  }
+
+  box(scene,2.5,2.6,.8,M.wood,x,1.3,z-3.8);
+
+  addObstacle({x,z},0,-.5,4.4,3.4);
+  addObstacle({x,z},-3,-1.5,1.2,1.1);
+  addObstacle({x,z},3,-1.5,1.2,1.1);
+  addObstacle({x,z},0,-3.8,2.8,1.1);
+}
+
+function createPooja(){
+  const x=0,z=-10;
+
+  box(scene,3.5,.25,1.1,M.wood,x,.8,z-2.8);
+  box(scene,3.5,1.4,.3,M.lightWood,x,1.6,z-4);
+
+  for(const a of [-1.5,1.5]){
+    cyl(scene,.08,.08,2.3,M.gold,x+a,1.8,z-3.75);
+  }
+
+  cyl(scene,.12,.2,.25,M.gold,x,1.05,z-2.2);
+  ball(scene,.1,.1,.1,mat(0xff9b39),x,1.35,z-2.2);
+
+  for(let i=0;i<8;i++){
+    createFlower(x+Math.cos(i*Math.PI/4)*.55,1.65,z-3.5+Math.sin(i*Math.PI/4)*.3,.65);
+  }
+
+  cyl(scene,1.6,1.6,.05,mat(0x9d514c),x,.04,z+1.5);
+  addObstacle({x,z},0,-2.8,3.8,1.4);
+}
+
+function createBalcony(){
+  const x=10,z=-10;
+
+  for(let a=-4;a<=4;a+=.8){
+    box(scene,.08,1.2,.08,M.gold,x+a,.6,z+4.3);
+  }
+
+  box(scene,9,.1,.12,M.gold,x,1.2,z+4.3);
+
+  for(const a of [-2,2]){
+    box(scene,1,.15,1,M.wood,x+a,.55,z+1.5);
+    box(scene,1,1,.15,M.wood,x+a,1,z+2);
+    addObstacle({x,z},a,1.5,1.2,1.2);
+  }
+
+  createPlant(6.5,-7);
+  createPlant(13.5,-7);
+}
+
+createHall();
+createKitchen();
+createBedroom();
+createPooja();
+createBalcony();
+
+/* COUPLE */
+const couple=new THREE.Group();
+scene.add(couple);
+
+function makeCharacter(isGirl){
+  const p=new THREE.Group();
+  const clothes=isGirl?M.girl:M.boy;
+  const legs=isGirl?M.girl:M.trouser;
+
+  capsule(p,.28,.48,clothes,0,1.23,0);
+  cyl(p,.09,.09,.16,M.skin,0,1.65,0);
+  ball(p,.24,.29,.23,M.skin,0,1.94,.025);
+  ball(p,.25,.17,.245,M.hair,0,2.12,-.005);
+
+  if(isGirl){
+    ball(p,.22,.33,.18,M.hair,0,1.84,-.17);
+    for(const s of [-1,1]){
+      capsule(p,.065,.28,M.hair,s*.2,1.85,-.02);
+    }
+  }else{
+    for(let i=0;i<5;i++){
+      const fringe=ball(p,.09,.11,.09,M.hair,(i-2)*.075,2.1,.16);
+      fringe.rotation.z=(i-2)*-.15;
+    }
+  }
+
+  for(const s of [-1,1]){
+    ball(p,.035,.045,.018,M.white,s*.085,1.98,.235);
+    ball(p,.018,.025,.012,M.eye,s*.085,1.98,.251);
+    ball(p,.05,.012,.018,M.hair,s*.085,2.045,.22);
+  }
+
+  ball(p,.025,.04,.035,M.skin,0,1.91,.25);
+
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(.045,.007,8,20,Math.PI),M.eye);
+  smile.position.set(0,1.85,.244);
+  smile.rotation.z=Math.PI;
+  p.add(smile);
+
+  const leftLeg=new THREE.Group();
+  leftLeg.position.set(-.14,.85,0);
+  p.add(leftLeg);
+  capsule(leftLeg,.085,.46,legs,0,-.25,0);
+  ball(leftLeg,.1,.06,.16,M.shoe,0,-.53,.07);
+
+  const rightLeg=new THREE.Group();
+  rightLeg.position.set(.14,.85,0);
+  p.add(rightLeg);
+  capsule(rightLeg,.085,.46,legs,0,-.25,0);
+  ball(rightLeg,.1,.06,.16,M.shoe,0,-.53,.07);
+
+  const leftArm=new THREE.Group();
+  leftArm.position.set(-.32,1.48,0);
+  p.add(leftArm);
+  capsule(leftArm,.075,.42,isGirl?M.skin:clothes,0,-.24,0);
+  ball(leftArm,.075,.08,.075,M.skin,0,-.49,0);
+
+  const rightArm=new THREE.Group();
+  rightArm.position.set(.32,1.48,0);
+  p.add(rightArm);
+  capsule(rightArm,.075,.42,isGirl?M.skin:clothes,0,-.24,0);
+  ball(rightArm,.075,.08,.075,M.skin,0,-.49,0);
+
+  p.userData={leftLeg,rightLeg,leftArm,rightArm};
+  return p;
+}
+
+const boy=makeCharacter(false);
+const girl=makeCharacter(true);
+boy.position.set(-.43,0,0);
+girl.position.set(.43,0,0);
+couple.add(boy,girl);
+couple.position.set(-3.4,0,0);
+const characters=[boy,girl];
+
+/* MOVEMENT CONTROLS */
+const keys={};
+const radius=.38;
+const speed=3.2;
+const worldUp=new THREE.Vector3(0,1,0);
+const viewForward=new THREE.Vector3();
+const viewRight=new THREE.Vector3();
+let walkClock=0;
+
+function clearKeys(){
+  Object.keys(keys).forEach(k=>keys[k]=false);
+}
+
+window.addEventListener("keydown", e => {
+    if (e.target.closest("input, textarea, select, [contenteditable='true']")) {
+        return;
+    }
+
+    const k = e.key.toLowerCase();
+
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) {
+        e.preventDefault();
+    }
+
+    keys[k] = true;
+});
+
+window.addEventListener("keyup", e => {
+    if (e.target.closest("input, textarea, select, [contenteditable='true']")) {
+        return;
+    }
+
+    keys[e.key.toLowerCase()] = false;
+});
+
+window.addEventListener("blur",clearKeys);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)clearKeys();
+});
+
+function bindButton(id,key){
+  const b=document.getElementById(id);
+
+  b.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    keys[key]=true;
+    b.setPointerCapture(e.pointerId);
+  });
+
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>{
+    b.addEventListener(ev,()=>{
+      keys[key]=false;
+    });
+  });
+}
+
+bindButton("btnUp","w");
+bindButton("btnDown","s");
+bindButton("btnLeft","a");
+bindButton("btnRight","d");
+
+/* ROOM COLLISION */
+function inRoom(x,z,r){
+  return x>=r.x-4.65&&x<=r.x+4.65&&z>=r.z-4.65&&z<=r.z+4.65;
+}
+
+function doorOpen(x,z){
+  return (
+    (Math.abs(z)<=doorHalf&&(Math.abs(x-5)<=.9||Math.abs(x-15)<=.9)) ||
+    (Math.abs(x)<=doorHalf&&Math.abs(z+5)<=.9) ||
+    (Math.abs(x-5)<=.9&&Math.abs(z+10)<=doorHalf)
+  );
+}
+
+function walkable(x,z){
+  return rooms.some(r=>inRoom(x,z,r))||doorOpen(x,z);
+}
+
+function blocked(x,z){
+  return obstacles.some(o=>{
+    const nx=THREE.MathUtils.clamp(x,o.minX,o.maxX);
+    const nz=THREE.MathUtils.clamp(z,o.minZ,o.maxZ);
+    return (x-nx)**2+(z-nz)**2<radius*radius;
+  });
+}
+
+function canMove(x,z){
+  return walkable(x,z)&&!blocked(x,z);
+}
+
+/* CAMERA-RELATIVE MOVEMENT */
+function getCameraDirections(){
+  camera.getWorldDirection(viewForward);
+  viewForward.y=0;
+
+  if(viewForward.lengthSq()<0.0001){
+    viewForward.set(0,0,-1);
+  }
+
+  viewForward.normalize();
+  viewRight.crossVectors(viewForward,worldUp).normalize();
+}
+
+function animateCharacter(dt,isMoving){
+  characters.forEach((p,i)=>{
+    const u=p.userData;
+
+    if(isMoving){
+      const swing=Math.sin(walkClock)*.36;
+      const sign=i===0?1:-1;
+
+      u.leftLeg.rotation.x=THREE.MathUtils.damp(u.leftLeg.rotation.x,swing*sign,14,dt);
+      u.rightLeg.rotation.x=THREE.MathUtils.damp(u.rightLeg.rotation.x,-swing*sign,14,dt);
+      u.leftArm.rotation.x=THREE.MathUtils.damp(u.leftArm.rotation.x,-swing*sign*.6,14,dt);
+      u.rightArm.rotation.x=THREE.MathUtils.damp(u.rightArm.rotation.x,swing*sign*.6,14,dt);
+    }else{
+      u.leftLeg.rotation.x=THREE.MathUtils.damp(u.leftLeg.rotation.x,0,12,dt);
+      u.rightLeg.rotation.x=THREE.MathUtils.damp(u.rightLeg.rotation.x,0,12,dt);
+      u.leftArm.rotation.x=THREE.MathUtils.damp(u.leftArm.rotation.x,0,12,dt);
+      u.rightArm.rotation.x=THREE.MathUtils.damp(u.rightArm.rotation.x,0,12,dt);
+    }
+  });
+}
+
+function moveCouple(dt){
+  let forwardInput=0;
+  let sideInput=0;
+
+  if(keys.w||keys.arrowup)forwardInput+=1;
+  if(keys.s||keys.arrowdown)forwardInput-=1;
+  if(keys.d||keys.arrowright)sideInput+=1;
+  if(keys.a||keys.arrowleft)sideInput-=1;
+
+  if(forwardInput===0&&sideInput===0){
+    animateCharacter(dt,false);
+    return;
+  }
+
+  getCameraDirections();
+
+  let dx=viewForward.x*forwardInput+viewRight.x*sideInput;
+  let dz=viewForward.z*forwardInput+viewRight.z*sideInput;
+  const length=Math.hypot(dx,dz);
+
+  if(length>0){
+    dx/=length;
+    dz/=length;
+  }
+
+  const distance=speed*dt;
+  const steps=Math.max(1,Math.ceil(distance/.025));
+  const stepX=dx*distance/steps;
+  const stepZ=dz*distance/steps;
+
+  for(let i=0;i<steps;i++){
+    const nextX=couple.position.x+stepX;
+    if(canMove(nextX,couple.position.z)){
+      couple.position.x=nextX;
+    }
+
+    const nextZ=couple.position.z+stepZ;
+    if(canMove(couple.position.x,nextZ)){
+      couple.position.z=nextZ;
+    }
+  }
+
+  couple.rotation.y=Math.atan2(dx,dz);
+  walkClock+=dt*10;
+  animateCharacter(dt,true);
+}
+
+/* CURRENT ROOM */
+function getCurrentRoom(){
+  let best=Infinity;
+  let found=rooms[0];
+
+  rooms.forEach(r=>{
+    const d=Math.hypot(couple.position.x-r.x,couple.position.z-r.z);
+
+    if(d<best){
+      best=d;
+      found=r;
+    }
+  });
+
+  return found;
+}
+
+/* STABLE FIXED-ANGLE CAMERA */
+const cameraOffset=new THREE.Vector3(0,2.5,4.5);
+const cameraFocus=new THREE.Vector3();
+
+function updateCamera(){
+  cameraFocus.set(couple.position.x,1.15,couple.position.z);
+
+  camera.position.set(
+    couple.position.x+cameraOffset.x,
+    couple.position.y+cameraOffset.y,
+    couple.position.z+cameraOffset.z
+  );
+
+  camera.lookAt(cameraFocus);
+}
+
+/* PHOTO FRAME UPLOAD */
+const photoInput=document.getElementById("photoInput");
+const frameRaycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+let pointerStart=null;
+let selectedFrame=null;
+
+renderer.domElement.addEventListener("pointerdown",e=>{
+  pointerStart={x:e.clientX,y:e.clientY};
+});
+
+renderer.domElement.addEventListener("pointerup",e=>{
+  if(!pointerStart)return;
+
+  const moved=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);
+  pointerStart=null;
+  if(moved>8)return;
+
+  const rect=renderer.domElement.getBoundingClientRect();
+  pointer.x=(e.clientX-rect.left)/rect.width*2-1;
+  pointer.y=-(e.clientY-rect.top)/rect.height*2+1;
+
+  frameRaycaster.setFromCamera(pointer,camera);
+
+  const hits=frameRaycaster.intersectObjects(frames.map(f=>f.photo),false);
+
+  if(hits.length){
+    selectedFrame=frames.find(f=>f.photo===hits[0].object);
+    photoInput.click();
+  }
+});
+
+photoInput.addEventListener("change",()=>{
+  const file=photoInput.files[0];
+  if(!file||!selectedFrame)return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please select an image.");
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=e=>{
+    const img=new Image();
+
+    img.onload=()=>{
+      const c=selectedFrame.canvas.getContext("2d");
+
+      const scale=Math.max(
+        selectedFrame.canvas.width/img.width,
+        selectedFrame.canvas.height/img.height
+      );
+
+      const w=img.width*scale;
+      const h=img.height*scale;
+
+      c.clearRect(0,0,selectedFrame.canvas.width,selectedFrame.canvas.height);
+
+      c.drawImage(
+        img,
+        (selectedFrame.canvas.width-w)/2,
+        (selectedFrame.canvas.height-h)/2,
+        w,h
+      );
+
+      selectedFrame.texture.needsUpdate=true;
+
+      const memory={
+        src:e.target.result,
+        room:selectedFrame.roomName,
+        frame:selectedFrame.frameName
+      };
+
+      const index=window.uploadedMemories.findIndex(m=>
+        m.room===memory.room&&m.frame===memory.frame
+      );
+
+      if(index>=0){
+        window.uploadedMemories[index]=memory;
+      }else{
+        window.uploadedMemories.push(memory);
+      }
+
+      window.updateGallery();
+    };
+
+    img.src=e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+  photoInput.value="";
+});
+
+/* RESIZE */
+function resizeHouse(){
+  const w=wrap.clientWidth;
+  const h=wrap.clientHeight;
+
+  if(!w||!h)return;
+
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+}
+
+window.resizeHouse=resizeHouse;
+window.addEventListener("resize",resizeHouse);
+
+if(window.ResizeObserver){
+  new ResizeObserver(resizeHouse).observe(wrap);
+}
+
+resizeHouse();
+
+/* WALL + PHOTO FRAME OPACITY */
+const cameraWallRaycaster=new THREE.Raycaster();
+const wallCameraTarget=new THREE.Vector3();
+const wallRayDirection=new THREE.Vector3();
+
+function updateWallVisibility(){
+  wallCameraTarget.set(couple.position.x,couple.position.y+1.15,couple.position.z);
+
+  wallRayDirection.subVectors(wallCameraTarget,camera.position);
+
+  const targetDistance=wallRayDirection.length();
+  if(targetDistance<=0.001)return;
+
+  wallRayDirection.normalize();
+
+  cameraWallRaycaster.set(camera.position,wallRayDirection);
+  cameraWallRaycaster.near=0.05;
+  cameraWallRaycaster.far=targetDistance-0.08;
+
+  const allOccluders=[...wallMeshes,...visibilityFrames];
+
+  const allHits=cameraWallRaycaster.intersectObjects(allOccluders,true);
+
+  const blockedWalls=new Set();
+  const blockedFrames=new Set();
+
+  allHits.forEach(hit=>{
+    let parentObject=hit.object;
+
+    while(parentObject.parent&&!allOccluders.includes(parentObject)){
+      parentObject=parentObject.parent;
+    }
+
+    if(wallMeshes.includes(parentObject)){
+      blockedWalls.add(parentObject);
+    }
+
+    if(visibilityFrames.includes(parentObject)){
+      blockedFrames.add(parentObject);
+    }
+  });
+
+  wallMeshes.forEach(wallMesh=>{
+    const shouldFade=blockedWalls.has(wallMesh);
+    wallMesh.material.opacity=shouldFade?0.18:1;
+    wallMesh.material.depthWrite=!shouldFade;
+  });
+
+  visibilityFrames.forEach(frameGroup=>{
+    const shouldFade=blockedFrames.has(frameGroup);
+
+    frameGroup.traverse(child=>{
+      if(!child.isMesh||!child.material)return;
+
+      child.material.opacity=shouldFade?0.18:1;
+      child.material.depthWrite=!shouldFade;
+    });
+  });
+}
+
+/* RENDER LOOP */
+const clock=new THREE.Clock();
+
+function animate(){
+  requestAnimationFrame(animate);
+
+  const dt=Math.min(clock.getDelta(),.033);
+
+  moveCouple(dt);
+  updateCamera();
+  updateWallVisibility();
+  renderer.render(scene,camera);
+}
+
+updateCamera();
+animate();
+
+</script>
+
+<script>
+/* OUR LOVE CALENDAR - independent module; events and image attachments are stored in IndexedDB */
+(()=>{
+  const DB_NAME="OurLoveCalendarDB",STORE="events";
+  const $=id=>document.getElementById(id);
+  const categories={"First Meeting":"🤝","First Conversation":"💬","First Proposal":"💍","First Kiss":"💋","First Date":"🌹","Birthday":"🎂","Wedding Anniversary":"💒","Monthly Anniversary":"❤️","Special Surprise":"🎁","Custom Event":"✨"};
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let db,events=[],viewDate=new Date(),selectedDate=null,editingId=null,reminderTimer=null,shownReminders=new Set(),activeImage=null;
+  const dateISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const parseDate=s=>{const [y,m,d]=String(s||"").split("-").map(Number);return new Date(y,(m||1)-1,d||1,0,0,0,0)};
+  const formatDate=s=>parseDate(s).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+  const dayDiff=(a,b)=>Math.round((parseDate(a)-parseDate(b))/86400000);
+  function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true})};req.onsuccess=()=>{db=req.result;resolve()};req.onerror=()=>reject(req.error)})}
+  function all(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+  function put(v){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readwrite").objectStore(STORE).put(v);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+  function add(v){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readwrite").objectStore(STORE).add(v);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+  function del(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readwrite").objectStore(STORE).delete(Number(id));r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+  function occurrence(ev,from=new Date()){
+    const base=parseDate(ev.date);const start=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+    if(ev.repeat==="none")return base<start?null:base;
+    if(ev.repeat==="yearly"){
+      let d=new Date(start.getFullYear(),base.getMonth(),Math.min(base.getDate(),new Date(start.getFullYear(),base.getMonth()+1,0).getDate()));
+      if(d<start)d=new Date(start.getFullYear()+1,base.getMonth(),Math.min(base.getDate(),new Date(start.getFullYear()+1,base.getMonth()+1,0).getDate()));return d;
+    }
+    if(ev.repeat==="monthly"){
+      let y=start.getFullYear(),m=start.getMonth(),d=new Date(y,m,Math.min(base.getDate(),new Date(y,m+1,0).getDate()));
+      if(d<start){m++;if(m>11){m=0;y++}d=new Date(y,m,Math.min(base.getDate(),new Date(y,m+1,0).getDate()))}return d;
+    }
+    return base<start?null:base;
+  }
+  function occurrenceISO(ev){const d=occurrence(ev);return d?dateISO(d):null}
+  function matchesDate(ev,iso){if(ev.date===iso)return true;const d=parseDate(iso),base=parseDate(ev.date);if(ev.repeat==="yearly")return d.getMonth()===base.getMonth()&&d.getDate()===base.getDate();if(ev.repeat==="monthly")return d.getDate()===base.getDate();return false}
+  function nextEvents(){return events.map(e=>({...e,nextDate:occurrenceISO(e)})).filter(e=>e.nextDate).sort((a,b)=>a.nextDate.localeCompare(b.nextDate))}
+  function notice(msg){const root=$("lcNoticeRoot");if(!root)return;root.innerHTML=`<div class="lc-notice">${esc(msg)}</div>`;setTimeout(()=>{if(root)root.innerHTML=""},4500)}
+  function renderStats(){const upcoming=nextEvents();const today=dateISO(new Date());$("lcTotal").textContent=events.length;$("lcUpcoming").textContent=upcoming.length;$("lcCompleted").textContent=events.filter(e=>e.completed).length;$("lcMonthCount").textContent=upcoming.filter(e=>e.nextDate.slice(0,7)===dateISO(viewDate).slice(0,7)).length}
+  function renderCalendar(){const grid=$("lcCalendarGrid");const y=viewDate.getFullYear(),m=viewDate.getMonth();$("lcMonthLabel").textContent=viewDate.toLocaleDateString(undefined,{month:"long",year:"numeric"});grid.innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="lc-weekday">${x}</div>`).join("");const first=new Date(y,m,1),offset=first.getDay(),start=new Date(y,m,1-offset),today=dateISO(new Date());for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const iso=dateISO(d);const dayEvents=events.filter(e=>matchesDate(e,iso));const cls=["lc-day",d.getMonth()!==m?"outside":"",iso===today?"today":"",iso===selectedDate?"selected":""].filter(Boolean).join(" ");const el=document.createElement("button");el.type="button";el.className=cls;el.innerHTML=`<span class="lc-day-num">${d.getDate()}</span>${dayEvents.slice(0,2).map(e=>`<div class="lc-day-event">${esc(categories[e.category]||"❤")} ${esc(e.title)}</div>`).join("")}${dayEvents.length>2?`<div class="lc-day-event">+${dayEvents.length-2} more</div>`:""}`;el.addEventListener("click",()=>{selectedDate=iso;viewDate=new Date(d.getFullYear(),d.getMonth(),1);renderAll()});el.addEventListener("dblclick",()=>openForm(null,iso));grid.appendChild(el)}}
+  function filteredEvents(){const q=$("lcSearch").value.trim().toLowerCase(),cat=$("lcCategoryFilter").value,status=$("lcStatusFilter").value;return events.map(e=>({...e,nextDate:occurrenceISO(e)})).filter(e=>(!q||[e.title,e.description,e.location,e.category].join(" ").toLowerCase().includes(q))&&(cat==="all"||e.category===cat)&&(status==="all"||(status==="completed"?e.completed:!e.completed&&!!e.nextDate))).sort((a,b)=>(a.nextDate||a.date).localeCompare(b.nextDate||b.date))}
+  function renderList(){const list=$("lcEventList"),arr=filteredEvents();$("lcSelectedHeading").textContent=selectedDate?`Events on ${formatDate(selectedDate)}`:"All Special Days";const selected=selectedDate?arr.filter(e=>e.nextDate===selectedDate||e.date===selectedDate):arr;$("lcVisibleCount").textContent=`${selected.length} event${selected.length===1?"":"s"}`;list.innerHTML=selected.length?selected.map(e=>{const date=e.nextDate||e.date;const diff=dayDiff(dateISO(new Date()),date);return `<div class="lc-event-row" data-id="${e.id}"><div class="lc-event-icon">${categories[e.category]||"❤"}</div><div class="lc-event-info"><strong>${esc(e.title)}</strong><small>${esc(e.category)} · ${formatDate(date)}${e.completed?" · Celebrated":""}</small></div><span class="lc-event-days">${e.completed?"✓ Done":diff===0?"Today":diff===1?"Tomorrow":`${diff} days`}</span></div>`}).join(""):'<div class="lc-empty">No events found for this selection. Add a special day or clear your filters ❤</div>';list.querySelectorAll(".lc-event-row").forEach(row=>row.addEventListener("click",()=>showDetails(Number(row.dataset.id))))}
+  function renderUpcoming(){const list=$("lcUpcomingList"),arr=nextEvents().filter(e=>!e.completed).slice(0,5);list.innerHTML=arr.length?arr.map(e=>{const n=dayDiff(dateISO(new Date()),e.nextDate);return `<div class="lc-event-row" data-id="${e.id}"><div class="lc-event-icon">${categories[e.category]||"❤"}</div><div class="lc-event-info"><strong>${esc(e.title)}</strong><small>${formatDate(e.nextDate)}</small></div><span class="lc-event-days">${n===0?"Today":n===1?"1 day":n+" days"}</span></div>`}).join(""):'<div class="lc-empty">No upcoming events yet.</div>';list.querySelectorAll(".lc-event-row").forEach(row=>row.addEventListener("click",()=>showDetails(Number(row.dataset.id))))}
+  function renderCountdown(){const root=$("lcCountdown"),ev=nextEvents().find(e=>!e.completed);if(!ev){root.innerHTML='<small>COUNTING DOWN TO OUR NEXT MOMENT</small><h3>No upcoming event</h3><p>Add a special day to start your countdown ❤</p>';return}const target=ev.nextDate+(ev.time?`T${ev.time}:00`:"T00:00:00"),diff=Math.max(0,new Date(target).getTime()-Date.now()),days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);root.innerHTML=`<small>COUNTING DOWN TO OUR NEXT MOMENT</small><h3>${esc(ev.title)}</h3>${ev.image?`<img class="lc-countdown-photo" src="${ev.image}" alt="Event photo">`:""}<p style="font-size:11px;color:#98677d;margin:5px 0 10px">${formatDate(ev.nextDate)}</p><div class="lc-countdown-time"><div class="lc-time-unit"><strong>${days}</strong><span>Days</span></div><div class="lc-time-unit"><strong>${String(hours).padStart(2,"0")}</strong><span>Hours</span></div><div class="lc-time-unit"><strong>${String(mins).padStart(2,"0")}</strong><span>Minutes</span></div><div class="lc-time-unit"><strong>${String(secs).padStart(2,"0")}</strong><span>Seconds</span></div></div><p style="font-size:11px;color:#8b164b;margin-top:10px">Every second brings us closer ❤</p>`}
+  function renderAll(){renderStats();renderCalendar();renderList();renderUpcoming();renderCountdown()}
+  function openForm(id=null,defaultDate=null){editingId=id;activeImage=null;const ev=id?events.find(x=>x.id===id):null;const root=$("lcModalRoot");root.innerHTML=`<div class="lc-modal-backdrop" id="lcBackdrop"><div class="lc-modal"><h3>${ev?"Edit Special Day":"Add a New Special Day ❤"}</h3><form id="lcEventForm"><div class="lc-form-grid"><div class="lc-field"><label>Event Name *</label><input name="title" required maxlength="90" value="${esc(ev?.title||"")}" placeholder="Our First Meeting"></div><div class="lc-field"><label>Event Category *</label><select name="category">${Object.keys(categories).map(c=>`<option ${ev?.category===c?"selected":""}>${c}</option>`).join("")}</select></div><div class="lc-field"><label>Event Date *</label><input name="date" type="date" required value="${esc(ev?.date||defaultDate||dateISO(new Date()))}"></div><div class="lc-field"><label>Event Time (optional)</label><input name="time" type="time" value="${esc(ev?.time||"")}"></div><div class="lc-field"><label>Location</label><input name="location" maxlength="120" value="${esc(ev?.location||"")}" placeholder="Where it happened"></div><div class="lc-field"><label>Repeat Event</label><select name="repeat"><option value="none" ${!ev||ev.repeat==="none"?"selected":""}>Does not repeat</option><option value="yearly" ${ev?.repeat==="yearly"?"selected":""}>Every year</option><option value="monthly" ${ev?.repeat==="monthly"?"selected":""}>Every month</option></select></div><div class="lc-field full"><label>Description / Memory</label><textarea name="description" maxlength="1500" placeholder="Write why this day is special...">${esc(ev?.description||"")}</textarea></div><div class="lc-field"><label>Reminder</label><select name="reminder"><option value="7" ${String(ev?.reminder??7)==="7"?"selected":""}>7 days before</option><option value="3" ${String(ev?.reminder??7)==="3"?"selected":""}>3 days before</option><option value="1" ${String(ev?.reminder??7)==="1"?"selected":""}>1 day before</option><option value="0" ${String(ev?.reminder??7)==="0"?"selected":""}>On event day only</option><option value="none" ${ev?.reminder==="none"?"selected":""}>No reminder</option></select></div><div class="lc-field"><label>Personalized Message</label><input name="message" maxlength="250" value="${esc(ev?.message||"")}" placeholder="Happy anniversary, my love!"></div><div class="lc-field full"><label>Event Photo (optional)</label><input id="lcImageInput" type="file" accept="image/*"><img id="lcImagePreview" class="lc-preview" ${ev?.image?`src="${ev.image}"`:"hidden"} alt="Event preview"></div></div><div class="lc-form-actions"><button type="button" class="lc-btn" id="lcCancel">Cancel</button><button type="submit" class="lc-btn dark">${ev?"Save Changes":"Save Special Day ❤"}</button></div></form></div></div>`;
+    $("lcCancel").onclick=closeModal;$("lcBackdrop").addEventListener("click",e=>{if(e.target.id==="lcBackdrop")closeModal()});const input=$("lcImageInput"),preview=$("lcImagePreview");if(ev?.image)preview.hidden=false;input.addEventListener("change",()=>{const f=input.files[0];if(!f)return;if(f.size>8*1024*1024){notice("Please choose an image smaller than 8 MB.");input.value="";return}const reader=new FileReader();reader.onload=()=>{activeImage=reader.result;preview.src=activeImage;preview.hidden=false};reader.readAsDataURL(f)});
+    $("lcEventForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const record={...(ev||{}),title:f.get("title").trim(),category:f.get("category"),date:f.get("date"),time:f.get("time"),location:f.get("location").trim(),repeat:f.get("repeat"),description:f.get("description").trim(),reminder:f.get("reminder")==="none"?"none":Number(f.get("reminder")),message:f.get("message").trim(),image:activeImage??ev?.image??null,completed:ev?.completed||false,createdAt:ev?.createdAt||Date.now(),updatedAt:Date.now()};try{if(ev)await put(record);else await add(record);await refresh();closeModal();notice(ev?"Special day updated ❤":"Your special day has been saved ❤")}catch(err){console.error(err);notice("Could not save this event. Please try again.")}})
+  }
+  function closeModal(){$("lcModalRoot").innerHTML="";editingId=null;activeImage=null}
+  function showDetails(id){const ev=events.find(x=>x.id===id);if(!ev)return;const next=occurrenceISO(ev)||ev.date;const diff=dayDiff(dateISO(new Date()),next);const root=$("lcModalRoot");root.innerHTML=`<div class="lc-modal-backdrop" id="lcBackdrop"><div class="lc-modal"><h3>${categories[ev.category]||"❤"} ${esc(ev.title)}</h3><span class="lc-badge">${esc(ev.category)}</span><span class="lc-badge">${ev.repeat==="none"?"One-time":ev.repeat==="yearly"?"Repeats yearly":"Repeats monthly"}</span>${ev.image?`<img class="lc-detail-photo" src="${ev.image}" alt="Event photo">`:""}<p style="margin:10px 0;color:#8b164b"><b>Original date:</b> ${formatDate(ev.date)}</p>${ev.time?`<p style="margin:6px 0"><b>Time:</b> ${esc(ev.time)}</p>`:""}${ev.location?`<p style="margin:6px 0"><b>Location:</b> ${esc(ev.location)}</p>`:""}<p class="lc-detail-text" style="margin:12px 0">${esc(ev.description||"No description added.")}</p>${ev.message?`<blockquote style="background:#fce4ec;padding:13px;border-radius:12px;margin:12px 0">${esc(ev.message)}</blockquote>`:""}<p style="color:#a31553;font-weight:bold;margin:10px 0">${ev.completed?"This event has been celebrated ❤":diff===0?"Today is the special day!":diff>0?`${diff} days remaining`:`${Math.abs(diff)} days since this date`}</p><div class="lc-form-actions"><button class="lc-btn" id="lcCloseDetail">Close</button><button class="lc-btn" id="lcDeleteEvent">Delete</button><button class="lc-btn" id="lcSaveMemory">Save to Our Memories</button><button class="lc-btn" id="lcCompleteEvent">${ev.completed?"Mark Upcoming":"Mark Celebrated ✓"}</button><button class="lc-btn dark" id="lcEditEvent">Edit Event</button></div></div></div>`;$("lcCloseDetail").onclick=closeModal;$("lcBackdrop").onclick=e=>{if(e.target.id==="lcBackdrop")closeModal()};$("lcEditEvent").onclick=()=>openForm(id);$("lcSaveMemory").onclick=()=>{window.dispatchEvent(new CustomEvent("love-calendar-save-memory",{detail:{title:ev.title,category:ev.category,date:ev.date,location:ev.location,description:ev.description,message:ev.message,image:ev.image}}));closeModal()};$("lcDeleteEvent").onclick=async()=>{if(confirm(`Delete "${ev.title}" from Our Love Calendar?`)){await del(id);closeModal();await refresh();notice("Event deleted.")}};$("lcCompleteEvent").onclick=async()=>{ev.completed=!ev.completed;await put(ev);closeModal();await refresh();notice(ev.completed?"Marked as celebrated. Happy memories! ❤":"Event moved back to upcoming.");if(ev.completed)celebrate(ev)} }
+  function celebrate(ev){const root=document.createElement("div");root.className="lc-celebrate";root.innerHTML=`<div class="lc-celebrate-inner"><div class="big-heart">❤</div><small>OUR SPECIAL DAY</small><h2>${esc(ev.title)}</h2><p>${esc(ev.message||"Every moment with you is my favourite memory.")}</p><p style="margin-top:15px">${formatDate(ev.date)}</p><button class="lc-btn primary" id="lcCelebrateClose" style="margin-top:25px">Keep this beautiful moment ❤</button></div>`;document.body.appendChild(root);$("lcCelebrateClose").onclick=()=>root.remove()}
+  function reminderCheck(){const today=dateISO(new Date());const prefs=[7,3,1,0].filter(n=>$("lcReminder"+n)?.checked);for(const ev of events){if(ev.completed||ev.reminder==="none")continue;const next=occurrenceISO(ev);if(!next)continue;const d=dayDiff(today,next);if(prefs.includes(d)&&Number(ev.reminder)===d){const key=`${ev.id}:${next}:${d}`;if(shownReminders.has(key))continue;shownReminders.add(key);const msg=d===0?(ev.message||`Today is ${ev.title}! ❤`):`${ev.title} is coming in ${d} day${d===1?"":"s"}!`;notice(msg);if("Notification" in window&&Notification.permission==="granted")new Notification("Our Love Calendar ❤",{body:msg,icon:ev.image||undefined});if(d===0)celebrate(ev)}}}
+  async function refresh(){events=await all();renderAll();reminderCheck()}
+  function exportICS(){const rows=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Our Love Calendar//EN","CALSCALE:GREGORIAN"];for(const e of events){const d=e.date.replaceAll("-","");rows.push("BEGIN:VEVENT",`UID:love-${e.id}@ourlovestory`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}`,`DTSTART;VALUE=DATE:${d}`,`SUMMARY:${e.title.replace(/[\\,;]/g," ")}`,`DESCRIPTION:${(e.description||"").replace(/[\\,;]/g," ").replace(/\n/g,"\\n")}`,"END:VEVENT")}rows.push("END:VCALENDAR");const blob=new Blob([rows.join("\r\n")],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Our-Love-Calendar.ics";a.click();URL.revokeObjectURL(url);notice("Calendar export downloaded.")}
+  function wire(){
+    $("lcAddEvent").onclick=()=>openForm();$("lcPrevMonth").onclick=()=>{viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1);selectedDate=null;renderAll()};$("lcNextMonth").onclick=()=>{viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+1,1);selectedDate=null;renderAll()};$("lcToday").onclick=()=>{viewDate=new Date();selectedDate=dateISO(new Date());renderAll()};["lcSearch","lcCategoryFilter","lcStatusFilter"].forEach(id=>$(id).addEventListener("input",renderList));$("lcExport").onclick=exportICS;$("lcNotifyPermission").onclick=async()=>{if(!("Notification" in window)){notice("This browser does not support notifications.");return}const result=await Notification.requestPermission();notice(result==="granted"?"Browser notifications enabled ❤":"Notification permission was not granted.")};
+    [7,3,1,0].forEach(n=>$("lcReminder"+n).addEventListener("change",reminderCheck));
+  }
+  document.addEventListener("DOMContentLoaded",async()=>{try{wire();await openDB();await refresh();setInterval(renderCountdown,1000);reminderTimer=setInterval(reminderCheck,60000)}catch(e){console.error("Love Calendar error",e);notice("Calendar storage could not be opened in this browser.")}});
+})();
+</script>
+
+</body>
+</html>
